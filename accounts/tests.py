@@ -104,3 +104,39 @@ class LoginTests(TestCase):
         self.client.post(reverse("accounts:password_reset"), {"email": "tendai@example.com"})
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn("/account/password/reset/", mail.outbox[0].body)
+
+
+class EnsureSuperuserCommandTests(TestCase):
+    def test_creates_then_updates_admin(self):
+        from io import StringIO
+        from unittest import mock
+
+        from django.contrib.auth import get_user_model
+        from django.core.management import call_command
+
+        env = {"DJANGO_SUPERUSER_USERNAME": "boss", "DJANGO_SUPERUSER_EMAIL": "boss@example.com",
+               "DJANGO_SUPERUSER_PASSWORD": "correct-horse-battery"}
+        with mock.patch.dict("os.environ", env):
+            out = StringIO(); call_command("ensure_superuser", stdout=out)
+            self.assertIn("Created", out.getvalue())
+            self.assertNotIn("correct-horse-battery", out.getvalue())
+        user = get_user_model().objects.get(username="boss")
+        self.assertTrue(user.is_superuser and user.is_staff)
+        self.assertTrue(user.check_password("correct-horse-battery"))
+
+        env["DJANGO_SUPERUSER_PASSWORD"] = "a-new-long-password"
+        with mock.patch.dict("os.environ", env):
+            out = StringIO(); call_command("ensure_superuser", stdout=out)
+            self.assertIn("Updated", out.getvalue())
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("a-new-long-password"))
+
+    def test_skips_without_env(self):
+        from io import StringIO
+        from unittest import mock
+
+        from django.core.management import call_command
+
+        with mock.patch.dict("os.environ", {}, clear=True):
+            out = StringIO(); call_command("ensure_superuser", stdout=out)
+        self.assertIn("No admin account created", out.getvalue())
