@@ -12,7 +12,7 @@
     <p>We're waiting for confirmation from the bank. This usually takes less than a minute — refresh this page or check <a href="{% url 'accounts:dashboard' %}">My applications</a> shortly.</p>
   {% else %}
     <h1>Payment {{ payment.get_status_display|lower }}</h1>
-    <p>No money was taken. You can try again, or pay at the passport office during biometrics.</p>
+    <p>No money was taken. You can try again, or pay at the passport office when you collect your passport.</p>
   {% endif %}
   <div class="actions">
     <a class="btn btn-primary" href="{% url 'passports:detail' payment.application.reference %}">Back to application</a>

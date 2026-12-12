@@ -11,7 +11,7 @@
   {% if application.can_pay %}
   <div class="alert alert-warning">
     <strong>Next: pay the {{ application.get_service_type_display|lower }} fee of US${{ application.fee_amount }}.</strong>
-    Paying now speeds up review. You can also pay at the office during biometrics.
+    Paying now speeds up review. You can also pay at the office when you collect your passport.
   </div>
   <form method="post" action="{% url 'payments:start' application.reference %}" class="actions">
     {% csrf_token %}
@@ -22,9 +22,9 @@
 
   <h2>What happens next</h2>
   <ol>
-    <li>Our officers review your application and documents.</li>
-    <li>When your status changes to <em>Awaiting biometrics</em>, visit <strong>{{ application.collection_office }}</strong> with your original expired passport and national ID.</li>
-    <li>Collect your new passport when your status says <em>Ready for collection</em>.</li>
+    <li>Our officers check your new photo and documents against your existing passport record. Your fingerprints are already on file from your first passport, so there's no biometrics visit.</li>
+    <li>Once verified, your new passport is printed.</li>
+    <li>When your status says <em>Ready for collection</em>, collect it from <strong>{{ application.collection_office }}</strong> with your original expired passport and national ID.</li>
   </ol>
 </section>
 {% endblock %}

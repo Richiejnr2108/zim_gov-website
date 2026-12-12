@@ -17,8 +17,8 @@
     <section class="panel">
       <h2>Progress</h2>
       {% include "passports/_progress.html" %}
-      {% if application.biometrics_appointment %}
-        <div class="alert alert-warning">Biometrics appointment: <strong>{{ application.biometrics_appointment|date:"l j F Y, H:i" }}</strong> at {{ application.collection_office.name }}. Bring your original expired passport and national ID.</div>
+      {% if application.status == "ready" %}
+        <div class="alert alert-warning">Your new passport is ready at <strong>{{ application.collection_office.name }}</strong>. Bring your original expired passport and national ID to collect it.</div>
       {% endif %}
       {% if application.staff_notes %}
         <div class="alert alert-info"><strong>Note from the passport office:</strong> {{ application.staff_notes|linebreaksbr }}</div>
@@ -59,7 +59,7 @@
             {% csrf_token %}
             <button class="btn btn-gold btn-block" type="submit">Pay now</button>
           </form>
-          <p class="muted">Or pay at the office during biometrics.</p>
+          <p class="muted">Or pay at the office when you collect your passport.</p>
         {% else %}
           <p class="muted">No payment due.</p>
         {% endif %}

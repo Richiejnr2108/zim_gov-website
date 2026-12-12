@@ -48,7 +48,7 @@ class RenewalApplicationForm(forms.ModelForm):
             "old_passport_number": "Expired passport number",
             "old_passport_issue_date": "Expired passport — date of issue",
             "old_passport_expiry_date": "Expired passport — date of expiry",
-            "photo": "Recent passport-size photo (JPG/PNG)",
+            "photo": "Recent passport photo (JPG/PNG) — taken at any photo studio or on a phone",
             "old_passport_scan": "Scan of expired passport bio-data page",
             "national_id_scan": "Scan of national ID",
         }
@@ -99,9 +99,8 @@ class OfficerUpdateForm(forms.ModelForm):
 
     class Meta:
         model = RenewalApplication
-        fields = ["status", "biometrics_appointment", "staff_notes"]
+        fields = ["status", "staff_notes"]
         widgets = {
-            "biometrics_appointment": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
             "staff_notes": forms.Textarea(attrs={"rows": 4}),
         }
         labels = {"staff_notes": "Note to applicant (visible to them)"}

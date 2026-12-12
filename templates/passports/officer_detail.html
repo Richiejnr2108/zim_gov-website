@@ -40,10 +40,8 @@
     <form method="post" class="form panel" novalidate>
       {% csrf_token %}
       <h2>Update application</h2>
-      <div class="grid-2">
-        {% include "passports/_field.html" with field=form.status %}
-        {% include "passports/_field.html" with field=form.biometrics_appointment %}
-      </div>
+      {% include "passports/_field.html" with field=form.status %}
+      <p class="muted">Check the uploaded photo against the applicant's existing passport record before marking it <em>Photo and documents verified</em>.</p>
       {% include "passports/_field.html" with field=form.staff_notes %}
       <button type="submit" class="btn btn-primary">Save update</button>
     </form>
@@ -56,7 +54,7 @@
       {% for p in application.payments.all %}
         <p><span class="badge badge-{{ p.status }}">{{ p.get_status_display }}</span> US${{ p.amount }}<br><span class="muted">{{ p.reference }} · {{ p.created_at|date:"j M Y H:i" }}</span></p>
       {% empty %}
-        <p class="muted">No online payment. Collect US${{ application.fee_amount }} at biometrics.</p>
+        <p class="muted">No online payment. Collect US${{ application.fee_amount }} when the passport is collected.</p>
       {% endfor %}
     </section>
     <section class="panel">

@@ -58,8 +58,9 @@ INTENTS = {
             "2. Get your documents ready: expired passport, national ID and a recent photo — scanned or photographed clearly.\n"
             "3. Fill in the online form on the Apply page and upload the scans.\n"
             "4. Save your reference number (it starts with ZP-). You'll need it to track your application.\n"
-            "5. Visit your chosen passport office for biometrics (fingerprints and live photo) when your status says "
-            "'Awaiting biometrics', then collect your new passport when it says 'Ready for collection'."
+            "5. Collect your new passport from your chosen office when your status says 'Ready for collection'. "
+            "There's no biometrics visit: your fingerprints are already on file from your first passport, "
+            "so officers just check your new photo against your record."
         ),
         "quick_replies": ["Documents needed", "Fees", "Start my application"],
     },
@@ -71,7 +72,7 @@ INTENTS = {
             "• Your national ID (metal or plastic) — a clear scan or photo\n"
             "• A recent passport-size colour photo (see 'Photo rules')\n"
             "• A working email address and phone number\n"
-            "Bring the originals of your expired passport and national ID when you go for biometrics."
+            "Bring the originals of your expired passport and national ID when you collect your new passport."
         ),
         "quick_replies": ["Photo rules", "Lost passport", "Start my application"],
     },
@@ -83,7 +84,7 @@ INTENTS = {
             f"• Express: {FEES['express']}\n"
             f"• Emergency: {FEES['emergency']}\n"
             "You can pay securely online from 'My applications' after you submit, "
-            "or at the passport office when you attend biometrics. "
+            "or at the passport office when you collect your passport. "
             "Always confirm the current fee with the office, as fees can change."
         ),
         "quick_replies": ["Processing time", "Start my application"],
@@ -91,7 +92,7 @@ INTENTS = {
     "time": {
         "keywords": ["how long", "processing", "time", "days", "weeks", "when will", "duration", "wait"],
         "answer": (
-            "Typical processing times after biometrics:\n"
+            "Typical processing times once your photo and documents are verified:\n"
             f"• Ordinary: {PROCESSING_TIMES['ordinary']}\n"
             f"• Express: {PROCESSING_TIMES['express']}\n"
             f"• Emergency: {PROCESSING_TIMES['emergency']}\n"
@@ -108,7 +109,7 @@ INTENTS = {
             "• Face the camera, neutral expression, eyes open, mouth closed\n"
             "• No hats, sunglasses or filters (religious head coverings are allowed if the face is fully visible)\n"
             "• JPG or PNG, under 5 MB\n"
-            "A live photo will also be taken at your biometrics visit."
+            "Any photo studio can take it, or use a phone. It's checked against your existing passport record, so no live photo is taken at the office."
         ),
         "quick_replies": ["Documents needed", "Start my application"],
     },
@@ -124,16 +125,27 @@ INTENTS = {
     "offices": {
         "keywords": ["office", "offices", "where", "location", "branch", "harare", "bulawayo", "mutare", "gweru", "masvingo", "collect"],
         "answer": (
-            "You choose a passport office on the application form — that's where you'll do biometrics "
-            "and collect your new passport. The full list of offices is on the Requirements page."
+            "You choose a passport office on the application form — that's where you'll collect your new passport. "
+            "The full list of offices is on the Requirements page."
         ),
         "quick_replies": ["Start my application", "Processing time"],
+    },
+    "biometrics": {
+        "keywords": ["biometric", "biometrics", "fingerprint", "fingerprints", "live photo", "appointment",
+                     "need biometrics", "go for biometrics", "biometrics visit", "biometric centre", "biometric center"],
+        "answer": (
+            "No biometrics visit is needed to renew an expired passport. Your fingerprints and photo were "
+            "captured when you got your first passport, so they're already on file.\n"
+            "Just upload a recent passport photo (from any photo studio or your phone). Officers check it against "
+            "your existing record. The only office visit is to collect your new passport."
+        ),
+        "quick_replies": ["Photo rules", "How do I renew?", "Start my application"],
     },
     "diaspora": {
         "keywords": ["diaspora", "abroad", "outside zimbabwe", "embassy", "consulate", "uk", "south africa", "overseas"],
         "answer": (
             "If you live outside Zimbabwe, contact your nearest Zimbabwean embassy or consulate — "
-            "they handle renewals for the diaspora and will tell you how biometrics work in your country."
+            "they handle renewals for the diaspora and will tell you how collection works in your country."
         ),
         "quick_replies": ["Documents needed", "Fees"],
     },
@@ -141,7 +153,7 @@ INTENTS = {
         "keywords": ["child", "children", "minor", "kid", "son", "daughter", "baby", "under 16", "under 18"],
         "answer": (
             "Children's passports need a parent or guardian to apply. Bring the child's birth certificate, "
-            "the expired passport, and both parents' national IDs. The child must attend biometrics with a parent."
+            "the expired passport, and both parents' national IDs. A parent or guardian collects the new passport with the child."
         ),
         "quick_replies": ["Documents needed", "Fees"],
     },

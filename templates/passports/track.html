@@ -20,9 +20,6 @@
   <p>Applicant: <strong>{{ application.full_name }}</strong> · Service: {{ application.get_service_type_display }}</p>
   {% include "passports/_progress.html" %}
   <p>Collection office: {{ application.collection_office }}</p>
-  {% if application.biometrics_appointment %}
-    <p>Biometrics appointment: <strong>{{ application.biometrics_appointment|date:"l j F Y, H:i" }}</strong></p>
-  {% endif %}
   {% if application.staff_notes %}
     <div class="alert alert-info"><strong>Note from the passport office:</strong> {{ application.staff_notes|linebreaksbr }}</div>
   {% endif %}

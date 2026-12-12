@@ -69,8 +69,6 @@ def _lookup(reference, national_id):
         f"Status: {app.get_status_display()}",
         f"Collection office: {app.collection_office}",
     ]
-    if app.biometrics_appointment:
-        lines.append(f"Biometrics appointment: {app.biometrics_appointment:%d %b %Y, %H:%M}")
     if app.staff_notes:
         lines.append(f"Note from the office: {app.staff_notes}")
     return _reply("\n".join(lines), QUICK_REPLIES_MAIN)

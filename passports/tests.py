@@ -190,14 +190,15 @@ class OfficerPortalTests(ApplicationTestMixin, TestCase):
 
     def test_officer_status_change_is_audited_and_shown_to_citizen(self):
         r = self.oc.post(reverse("passports:officer_detail", args=[self.app.reference]), {
-            "status": "awaiting_biometrics", "biometrics_appointment": "2026-12-20T09:30",
-            "staff_notes": "Please arrive 15 minutes early.",
+            "status": "verified",
+            "staff_notes": "Photo matches your record.",
         })
         self.assertRedirects(r, reverse("passports:officer_detail", args=[self.app.reference]))
         self.app.refresh_from_db()
-        self.assertEqual(self.app.status, "awaiting_biometrics")
+        self.assertEqual(self.app.status, "verified")
         event = self.app.events.filter(actor=self.officer).get()
         self.assertEqual(event.from_status, "submitted")
         r = self.client.get(reverse("passports:detail", args=[self.app.reference]))
-        self.assertContains(r, "Please arrive 15 minutes early.")
-        self.assertContains(r, "Status changed to Awaiting biometrics appointment")
+        self.assertContains(r, "Photo matches your record.")
+        self.assertContains(r, "Status changed to Photo and documents verified")
+        self.assertNotContains(r, "Biometrics")

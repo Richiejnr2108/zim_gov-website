@@ -42,7 +42,7 @@ class RenewalApplicationAdmin(admin.ModelAdmin):
     actions = ["mark_under_review", "mark_ready"]
     inlines = [ApplicationEventInline]
     fieldsets = (
-        ("Application", {"fields": ("reference", "applicant", "status", "staff_notes", "biometrics_appointment")}),
+        ("Application", {"fields": ("reference", "applicant", "status", "staff_notes")}),
         ("Applicant", {"fields": (
             "first_names", "surname", "date_of_birth", "gender", "place_of_birth", "national_id_number",
         )}),

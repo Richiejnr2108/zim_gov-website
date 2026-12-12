@@ -107,7 +107,7 @@ templates/     page templates          static/  css, js, flag and slide illustra
 ## Ideas for next steps
 
 - Email/SMS notifications when the status changes
-- Booking calendar for biometrics appointments
+- Booking calendar for passport collection
 - Shona and Ndebele translations (Django i18n is already enabled)
 - Two-factor authentication for officer accounts
 

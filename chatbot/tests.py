@@ -22,6 +22,7 @@ class IntentTests(TestCase):
             "my passport was stolen": "lost",
             "I live in the UK diaspora": "diaspora",
             "passport for my child": "minor",
+            "do I need biometrics": "biometrics",
         }
         for msg, expected in cases.items():
             self.assertEqual(match_intent(msg), expected, msg)

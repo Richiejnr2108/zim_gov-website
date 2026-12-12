@@ -28,7 +28,7 @@ def generate_reference():
 
 
 class PassportOffice(models.Model):
-    """Registrar General office where the applicant does biometrics / collects."""
+    """Registrar General office where the applicant collects the new passport."""
 
     name = models.CharField(max_length=120)
     city = models.CharField(max_length=80)
@@ -46,7 +46,7 @@ class RenewalApplication(models.Model):
     class Status(models.TextChoices):
         SUBMITTED = "submitted", "Submitted"
         UNDER_REVIEW = "under_review", "Under review"
-        AWAITING_BIOMETRICS = "awaiting_biometrics", "Awaiting biometrics appointment"
+        VERIFIED = "verified", "Photo and documents verified"
         PRINTING = "printing", "Passport being printed"
         READY = "ready", "Ready for collection"
         COLLECTED = "collected", "Collected"
@@ -97,7 +97,6 @@ class RenewalApplication(models.Model):
     # Processing
     status = models.CharField(max_length=24, choices=Status.choices, default=Status.SUBMITTED)
     staff_notes = models.TextField(blank=True, help_text="Shown to the applicant on the tracking page.")
-    biometrics_appointment = models.DateTimeField(null=True, blank=True)
     declaration_accepted = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -147,7 +146,7 @@ class RenewalApplication(models.Model):
         order = [
             self.Status.SUBMITTED,
             self.Status.UNDER_REVIEW,
-            self.Status.AWAITING_BIOMETRICS,
+            self.Status.VERIFIED,
             self.Status.PRINTING,
             self.Status.READY,
         ]
