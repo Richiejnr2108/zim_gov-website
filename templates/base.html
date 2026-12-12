@@ -1,0 +1,48 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Passport Renewal{% endblock %} | {{ SITE_NAME }}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <div class="flagbar"><span></span><span></span><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{% url 'passports:home' %}">
+        <span class="brand-mark" aria-hidden="true">★</span>
+        <span>
+          <strong>{{ SITE_NAME }}</strong>
+          <small>Passport Renewal Services</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="{% url 'passports:home' %}">Home</a>
+        <a href="{% url 'passports:requirements' %}">Requirements</a>
+        <a href="{% url 'passports:apply' %}">Apply</a>
+        <a href="{% url 'passports:track' %}">Track</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>{{ SITE_NAME }}</strong> — online renewal of expired Zimbabwean passports.</p>
+      <p class="muted">Prototype portal. Fees and processing times shown are placeholders until confirmed by the Registrar General.</p>
+    </div>
+  </footer>
+
+  {% include "chatbot/widget.html" %}
+  <script src="{% static 'js/chatbot.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Track your application{% endblock %}
+{% block content %}
+<h1>Track your application</h1>
+
+<form method="post" class="form panel narrow">
+  {% csrf_token %}
+  {% include "passports/_field.html" with field=form.reference %}
+  {% include "passports/_field.html" with field=form.national_id_number %}
+  <button type="submit" class="btn btn-primary">Check status</button>
+</form>
+
+{% if application %}
+<section class="panel">
+  <h2>{{ application.reference }}</h2>
+  <p>Applicant: <strong>{{ application.full_name }}</strong> · Service: {{ application.get_service_type_display }}</p>
+
+  {% if application.status == "rejected" %}
+    <div class="alert alert-error">Status: {{ application.get_status_display }}</div>
+  {% else %}
+    <ol class="progress" data-step="{{ application.progress_step }}">
+      <li class="{% if application.progress_step >= 1 %}done{% endif %}">Submitted</li>
+      <li class="{% if application.progress_step >= 2 %}done{% endif %}">Under review</li>
+      <li class="{% if application.progress_step >= 3 %}done{% endif %}">Biometrics</li>
+      <li class="{% if application.progress_step >= 4 %}done{% endif %}">Printing</li>
+      <li class="{% if application.progress_step >= 5 %}done{% endif %}">Ready</li>
+    </ol>
+    <p>Current status: <strong>{{ application.get_status_display }}</strong></p>
+  {% endif %}
+
+  <p>Collection office: {{ application.collection_office }}</p>
+  {% if application.biometrics_appointment %}
+    <p>Biometrics appointment: <strong>{{ application.biometrics_appointment|date:"l j F Y, H:i" }}</strong></p>
+  {% endif %}
+  {% if application.staff_notes %}
+    <div class="alert alert-info"><strong>Note from the passport office:</strong> {{ application.staff_notes|linebreaksbr }}</div>
+  {% endif %}
+  <p class="muted">Last updated {{ application.updated_at|date:"j M Y, H:i" }}</p>
+</section>
+{% endif %}
+{% endblock %}

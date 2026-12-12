@@ -1,0 +1,21 @@
+{% csrf_token %}
+<div id="chatbot" class="chatbot" data-api-url="{% url 'chatbot:api' %}">
+  <button id="chatbot-toggle" class="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">
+    <span aria-hidden="true">💬</span> Need help? Ask our assistant
+  </button>
+  <section id="chatbot-panel" class="chatbot-panel" hidden aria-label="Passport assistant">
+    <header class="chatbot-head">
+      <div>
+        <strong>Passport Assistant</strong>
+        <small>Guides you through renewing an expired passport</small>
+      </div>
+      <button id="chatbot-close" class="chatbot-close" aria-label="Close assistant">×</button>
+    </header>
+    <div id="chatbot-log" class="chatbot-log" role="log" aria-live="polite"></div>
+    <div id="chatbot-quick" class="chatbot-quick"></div>
+    <form id="chatbot-form" class="chatbot-form" autocomplete="off">
+      <input id="chatbot-input" type="text" maxlength="500" placeholder="Type your question…" aria-label="Your message">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</div>

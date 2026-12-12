@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Requirements{% endblock %}
+{% block content %}
+<h1>Requirements for renewing an expired passport</h1>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Documents</h2>
+    <ul class="checklist">
+      <li>Expired Zimbabwean passport — scan of the bio-data page</li>
+      <li>National ID — clear scan or photo</li>
+      <li>Recent passport-size colour photo</li>
+      <li>Working email address and phone number</li>
+    </ul>
+    <p class="muted">Bring the originals of your expired passport and national ID to your biometrics visit.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Photo rules</h2>
+    <ul class="checklist">
+      <li>Taken in the last 6 months, in colour</li>
+      <li>Plain white or light background</li>
+      <li>Facing the camera, neutral expression</li>
+      <li>No hats, sunglasses or filters</li>
+      <li>JPG or PNG, under 5 MB</li>
+    </ul>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Service types</h2>
+  <table class="table">
+    <thead><tr><th>Service</th><th>Fee</th><th>Typical processing</th></tr></thead>
+    <tbody>
+      {% for label, fee, duration in services %}
+        <tr><td>{{ label }}</td><td>{{ fee }}</td><td>{{ duration }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">Placeholder figures — confirm current fees with your passport office. Payment is made at the biometrics visit.</p>
+</section>
+
+<section class="panel">
+  <h2>Passport offices</h2>
+  <ul class="office-list">
+    {% for office in offices %}
+      <li><strong>{{ office.name }}</strong><span>{{ office.address }}</span></li>
+    {% empty %}
+      <li>No offices listed yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<p><a class="btn btn-primary" href="{% url 'passports:apply' %}">I'm ready — start my application</a></p>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Renew your expired passport{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Passport Services</p>
+    <h1>Renew your expired Zimbabwean passport online</h1>
+    <p class="lead">Apply from home, upload your documents, then visit your chosen office once for biometrics and collection.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{% url 'passports:apply' %}">Start renewal application</a>
+      <a class="btn btn-ghost" href="{% url 'passports:track' %}">Track an application</a>
+    </div>
+    <p class="hint">Not sure where to start? Click <strong>“Need help?”</strong> at the bottom right and the assistant will guide you.</p>
+  </div>
+</section>
+
+<section class="steps">
+  <h2>How it works</h2>
+  <ol class="step-grid">
+    <li><span class="num">1</span><h3>Prepare</h3><p>Scan your expired passport, national ID and a recent photo.</p></li>
+    <li><span class="num">2</span><h3>Apply online</h3><p>Fill in the form and get a reference number starting with ZP-.</p></li>
+    <li><span class="num">3</span><h3>Biometrics</h3><p>Visit your chosen office for fingerprints, live photo and payment.</p></li>
+    <li><span class="num">4</span><h3>Collect</h3><p>Pick up your new passport when your status says ready.</p></li>
+  </ol>
+</section>
+
+<section class="cards">
+  <a class="card" href="{% url 'passports:requirements' %}">
+    <h3>Requirements &amp; fees</h3>
+    <p>Documents, photo rules, fees and passport offices.</p>
+  </a>
+  <a class="card" href="{% url 'passports:apply' %}">
+    <h3>Apply</h3>
+    <p>About 10 minutes if your documents are ready.</p>
+  </a>
+  <a class="card" href="{% url 'passports:track' %}">
+    <h3>Track</h3>
+    <p>Check progress with your reference and ID number.</p>
+  </a>
+</section>
+{% endblock %}

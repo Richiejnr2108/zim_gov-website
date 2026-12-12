@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Apply to renew{% endblock %}
+{% block content %}
+<h1>Passport renewal application</h1>
+<p class="lead">For Zimbabwean passports that have already expired. Fields marked <span class="req">*</span> are required.</p>
+
+<form method="post" enctype="multipart/form-data" class="form" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors }}</div>{% endif %}
+
+  <fieldset>
+    <legend>1. Personal details</legend>
+    <div class="grid-2">
+      {% include "passports/_field.html" with field=form.first_names %}
+      {% include "passports/_field.html" with field=form.surname %}
+      {% include "passports/_field.html" with field=form.date_of_birth %}
+      {% include "passports/_field.html" with field=form.gender %}
+      {% include "passports/_field.html" with field=form.place_of_birth %}
+      {% include "passports/_field.html" with field=form.national_id_number %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Expired passport</legend>
+    <div class="grid-3">
+      {% include "passports/_field.html" with field=form.old_passport_number %}
+      {% include "passports/_field.html" with field=form.old_passport_issue_date %}
+      {% include "passports/_field.html" with field=form.old_passport_expiry_date %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Contact details</legend>
+    <div class="grid-2">
+      {% include "passports/_field.html" with field=form.email %}
+      {% include "passports/_field.html" with field=form.phone %}
+    </div>
+    {% include "passports/_field.html" with field=form.residential_address %}
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Service and collection</legend>
+    <div class="grid-2">
+      {% include "passports/_field.html" with field=form.service_type %}
+      {% include "passports/_field.html" with field=form.collection_office %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. Upload documents</legend>
+    <p class="muted">JPG, PNG or PDF, each under 5 MB.</p>
+    {% include "passports/_field.html" with field=form.photo %}
+    {% include "passports/_field.html" with field=form.old_passport_scan %}
+    {% include "passports/_field.html" with field=form.national_id_scan %}
+  </fieldset>
+
+  <fieldset>
+    <legend>6. Declaration</legend>
+    {% include "passports/_field.html" with field=form.declaration_accepted %}
+  </fieldset>
+
+  <button type="submit" class="btn btn-primary btn-lg">Submit application</button>
+</form>
+{% endblock %}
