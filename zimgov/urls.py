@@ -3,11 +3,16 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve
 
+from core import pwa
+
 admin.site.site_header = "Zim.gov Passport Office — Staff Admin"
 admin.site.site_title = "Zim.gov Admin"
 admin.site.index_title = "Passport services administration"
 
 urlpatterns = [
+    path("manifest.webmanifest", pwa.manifest, name="manifest"),
+    path("sw.js", pwa.service_worker, name="service_worker"),
+    path("offline/", pwa.offline, name="offline"),
     path("admin/", admin.site.urls),
     path("account/", include("accounts.urls")),
     path("payments/", include("payments.urls")),

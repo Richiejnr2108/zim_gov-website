@@ -229,9 +229,12 @@ main:focus { outline: none; }
 .breadcrumbs-light { font-size: 1rem; margin: 0; }
 .breadcrumbs-light li:last-child { color: #e6eeea; }
 .gov-hero-copy { flex: 1; display: grid; align-content: center; padding: 36px 0 24px; max-width: 760px; margin-left: clamp(0px, 6vw, 100px); }
-.hero-lang { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; color: #e6eeea; font-size: .98rem; }
-.hero-lang .icon { width: 20px; height: 20px; }
-.hero-lang small { color: #b9cbc2; }
+.hero-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; color: #e6eeea; font-size: .95rem; }
+.hero-lang .icon { width: 20px; height: 20px; flex: none; }
+.lang-opt { white-space: nowrap; padding: 4px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; line-height: 1.4; }
+.lang-opt.is-current { background: rgba(255,255,255,.16); border-color: #fff; font-weight: 700; color: #fff; }
+.lang-opt.is-soon { opacity: .75; }
+.lang-note { flex-basis: 100%; color: #b9cbc2; font-size: .82rem; padding-left: 28px; }
 .hero-lang { grid-area: 1 / 1; }
 .hero-text { grid-area: 2 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
 .hero-text.is-active { opacity: 1; visibility: visible; transform: none; }
@@ -527,7 +530,13 @@ main:focus { outline: none; }
 .chatbot { position: fixed; right: 20px; bottom: 20px; z-index: 1000; }
 body.has-cookie-banner .chatbot { bottom: 150px; }
 @media (max-width: 700px) { body.has-cookie-banner .chatbot { bottom: 260px; } }
-.chatbot-toggle { background: var(--btn-bg); color: #fff; border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 700; font-size: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; font-family: inherit; }
+/* Chat bubble: round icon button in the bottom corner (label is for screen readers only) */
+.chatbot-toggle { width: 60px; height: 60px; padding: 0; display: grid; place-items: center; background: var(--btn-bg); color: #fff; border: 3px solid var(--gold); border-radius: 50%; box-shadow: 0 6px 20px rgba(0,0,0,.28); cursor: pointer; transition: transform .15s ease; }
+.chatbot-toggle[hidden] { display: none; }
+.chatbot-toggle:hover { transform: scale(1.06); }
+.chatbot-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.chatbot-icon { width: 28px; height: 28px; fill: #fff; }
+.chatbot-icon circle { fill: var(--btn-bg); }
 .chatbot-toggle:hover { background: var(--btn-bg-hover); }
 .chatbot-panel { width: min(380px, calc(100vw - 40px)); height: min(560px, calc(100vh - 100px)); background: var(--surface); border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.3); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); }
 .chatbot-panel[hidden] { display: none; }
@@ -548,8 +557,34 @@ body.has-cookie-banner .chatbot { bottom: 150px; }
 .chatbot-form input { flex: 1; border: 0; padding: 14px; font: inherit; background: var(--surface); color: var(--ink); }
 .chatbot-form input:focus { outline: none; }
 .chatbot-form button { border: 0; background: var(--gold); color: var(--black); font-weight: 700; padding: 0 18px; cursor: pointer; font-family: inherit; }
-@media (max-width: 520px) { .chatbot-toggle { padding: 12px 16px; font-size: .92rem; } }
+@media (max-width: 520px) {
+  .chatbot { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .chatbot-toggle { width: 54px; height: 54px; }
+  .chatbot-icon { width: 25px; height: 25px; }
+}
 
 /* ---------- Error pages ---------- */
 .error-page { text-align: center; padding: 40px 0; }
 .error-code { font-size: clamp(4rem, 14vw, 8rem); font-weight: 900; color: var(--link); line-height: 1; margin: 0; }
+
+
+/* ---------- Installable app ---------- */
+.install-banner { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 1100;
+  max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--gold);
+  border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.install-banner[hidden] { display: none; }
+.install-banner img { border-radius: 10px; flex: none; }
+.install-text { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: .9rem; line-height: 1.35; min-width: 0; }
+.install-sub { color: var(--muted); font-size: .82rem; }
+.install-share { display: inline-block; font-weight: 700; }
+.install-btn { flex: none; padding: 8px 16px; }
+.install-close { flex: none; background: none; border: 0; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
+body.has-install-banner .chatbot { bottom: calc(110px + env(safe-area-inset-bottom)); }
+.offline-page { max-width: 560px; padding: 40px 0; }
+
+/* Running as an installed app: keep content clear of the iPhone notch/home bar */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top); }
+  .site-footer, footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+}

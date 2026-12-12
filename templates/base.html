@@ -2,11 +2,18 @@
 <html lang="en"{% if theme %} data-theme="{{ theme }}"{% endif %} data-prefs-allowed="{{ cookie_preferences_allowed|yesno:'1,0' }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}Passport Services{% endblock %} | {{ SITE_NAME }}</title>
   <meta name="description" content="{% block description %}Renew your expired Zimbabwean passport online: apply, upload documents, pay and track your application.{% endblock %}">
   <meta name="theme-color" content="#123c2c">
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <!-- Installable web app (Android + iPhone) -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="{% static 'pwa/apple-touch-icon.png' %}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ SITE_NAME }}">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <script src="{% static 'js/site.js' %}" defer></script>
 </head>
@@ -192,7 +199,19 @@
   </section>
   {% endif %}
 
+  <aside class="install-banner" data-install-banner hidden aria-label="Install the app">
+    <img src="{% static 'pwa/icon-192.png' %}" alt="" width="44" height="44">
+    <div class="install-text">
+      <strong>Get the {{ SITE_NAME }} app</strong>
+      <span data-install-ios hidden>Tap <span class="install-share" aria-label="Share">⬆︎</span> Share, then <b>Add to Home Screen</b>.</span>
+      <span class="install-sub">Faster, opens full screen, no app store needed.</span>
+    </div>
+    <button type="button" class="btn btn-primary install-btn" data-install-btn hidden>Install</button>
+    <button type="button" class="install-close" data-install-close aria-label="Dismiss">×</button>
+  </aside>
+
   {% include "chatbot/widget.html" %}
   <script src="{% static 'js/chatbot.js' %}" defer></script>
+  <script src="{% static 'js/pwa.js' %}" defer></script>
 </body>
 </html>

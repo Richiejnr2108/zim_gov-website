@@ -23,10 +23,13 @@
     </ol>
 
     <div class="gov-hero-copy">
-      <p class="hero-lang">
+      <div class="hero-lang" role="group" aria-label="Language">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg>
-        English · <span title="Coming soon">Shona</span> · <span title="Coming soon">Ndebele</span> <small>(translations coming soon)</small>
-      </p>
+        <span class="lang-opt is-current" aria-current="true">English</span>
+        <span class="lang-opt is-soon" title="Coming soon">Shona</span>
+        <span class="lang-opt is-soon" title="Coming soon">Ndebele</span>
+        <small class="lang-note">Shona and Ndebele translations coming soon</small>
+      </div>
       {% for slide in slides %}
         <div class="hero-text{% if forloop.first %} is-active{% endif %}" data-slide-text>
           <h1>{{ slide.title }}</h1>

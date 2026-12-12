@@ -1,7 +1,8 @@
 {% csrf_token %}
 <div id="chatbot" class="chatbot" data-api-url="{% url 'chatbot:api' %}">
-  <button id="chatbot-toggle" class="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel">
-    <span aria-hidden="true">💬</span> Need help? Ask our assistant
+  <button id="chatbot-toggle" class="chatbot-toggle" aria-expanded="false" aria-controls="chatbot-panel"
+          aria-label="Need help? Ask our assistant" title="Need help? Ask our assistant">
+    <svg class="chatbot-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><circle cx="8" cy="11" r="1.3"/><circle cx="12" cy="11" r="1.3"/><circle cx="16" cy="11" r="1.3"/></svg>
   </button>
   <section id="chatbot-panel" class="chatbot-panel" hidden aria-label="Passport assistant">
     <header class="chatbot-head">

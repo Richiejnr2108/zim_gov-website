@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}You're offline{% endblock %}
+{% block content %}
+<section class="offline-page">
+  <h1>You're offline</h1>
+  <p>We can't reach {{ SITE_NAME }} right now. Check your mobile data or Wi-Fi, then try again.</p>
+  <p>Your application is safe. Nothing you've already submitted is lost.</p>
+  <a class="btn btn-primary" href="/">Try again</a>
+</section>
+{% endblock %}
