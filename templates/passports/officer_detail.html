@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ application.reference }} — Officer portal{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li><a href="{% url 'passports:officer_queue' %}">Officer portal</a></li><li>{{ application.reference }}</li></ol>
+{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <p class="eyebrow">{{ application.get_service_type_display }} renewal</p>
+    <h1 class="ref">{{ application.reference }}</h1>
+  </div>
+  <span class="badge badge-{{ application.status }}">{{ application.get_status_display }}</span>
+</div>
+
+<div class="layout-aside">
+  <div>
+    <section class="panel">
+      <h2>Applicant</h2>
+      <dl class="dl">
+        <dt>Name</dt><dd>{{ application.full_name }}</dd>
+        <dt>Gender</dt><dd>{{ application.get_gender_display }}</dd>
+        <dt>Date of birth</dt><dd>{{ application.date_of_birth|date:"j F Y" }}</dd>
+        <dt>Place of birth</dt><dd>{{ application.place_of_birth }}</dd>
+        <dt>National ID</dt><dd>{{ application.national_id_number }}</dd>
+        <dt>Expired passport</dt><dd>{{ application.old_passport_number }} · issued {{ application.old_passport_issue_date|date:"j M Y" }} · expired {{ application.old_passport_expiry_date|date:"j M Y" }}</dd>
+        <dt>Email</dt><dd>{{ application.email }}</dd>
+        <dt>Phone</dt><dd>{{ application.phone }}</dd>
+        <dt>Address</dt><dd>{{ application.residential_address|linebreaksbr }}</dd>
+        <dt>Account</dt><dd>{{ application.applicant.email|default:"— (submitted before accounts)" }}</dd>
+      </dl>
+      <h3>Documents</h3>
+      <div class="doc-links">
+        <a class="chip" href="{% url 'passports:document' application.reference 'photo' %}" target="_blank" rel="noopener">Photo</a>
+        <a class="chip" href="{% url 'passports:document' application.reference 'old_passport_scan' %}" target="_blank" rel="noopener">Passport scan</a>
+        <a class="chip" href="{% url 'passports:document' application.reference 'national_id_scan' %}" target="_blank" rel="noopener">ID scan</a>
+      </div>
+    </section>
+
+    {% if perms.passports.change_renewalapplication %}
+    <form method="post" class="form panel" novalidate>
+      {% csrf_token %}
+      <h2>Update application</h2>
+      <div class="grid-2">
+        {% include "passports/_field.html" with field=form.status %}
+        {% include "passports/_field.html" with field=form.biometrics_appointment %}
+      </div>
+      {% include "passports/_field.html" with field=form.staff_notes %}
+      <button type="submit" class="btn btn-primary">Save update</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <aside>
+    <section class="panel">
+      <h3>Payment</h3>
+      {% for p in application.payments.all %}
+        <p><span class="badge badge-{{ p.status }}">{{ p.get_status_display }}</span> US${{ p.amount }}<br><span class="muted">{{ p.reference }} · {{ p.created_at|date:"j M Y H:i" }}</span></p>
+      {% empty %}
+        <p class="muted">No online payment. Collect US${{ application.fee_amount }} at biometrics.</p>
+      {% endfor %}
+    </section>
+    <section class="panel">
+      <h3>Audit trail</h3>
+      <ol class="timeline">
+        {% for e in application.events.all %}
+          <li><time datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|date:"j M Y, H:i" }}{% if e.actor %} · {{ e.actor.get_full_name|default:e.actor.username }}{% endif %}</time>{{ e.message }}</li>
+        {% empty %}
+          <li>No events.</li>
+        {% endfor %}
+      </ol>
+    </section>
+  </aside>
+</div>
+{% endblock %}

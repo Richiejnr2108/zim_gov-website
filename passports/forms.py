@@ -37,7 +37,10 @@ class RenewalApplicationForm(forms.ModelForm):
             "residential_address": forms.Textarea(attrs={"rows": 3}),
             "national_id_number": forms.TextInput(attrs={"placeholder": "63-1234567-A-42"}),
             "old_passport_number": forms.TextInput(attrs={"placeholder": "FN123456"}),
-            "phone": forms.TextInput(attrs={"placeholder": "+263771234567"}),
+            "phone": forms.TextInput(attrs={"placeholder": "+263771234567", "autocomplete": "tel"}),
+            "photo": forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png", "data-preview": "photo-preview"}),
+            "old_passport_scan": forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,application/pdf"}),
+            "national_id_scan": forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,application/pdf"}),
         }
         labels = {
             "first_names": "First name(s)",
@@ -89,6 +92,19 @@ class RenewalApplicationForm(forms.ModelForm):
                 "Your passport is still valid.",
             )
         return cleaned
+
+
+class OfficerUpdateForm(forms.ModelForm):
+    """What a passport officer may change. Applicant data stays read-only."""
+
+    class Meta:
+        model = RenewalApplication
+        fields = ["status", "biometrics_appointment", "staff_notes"]
+        widgets = {
+            "biometrics_appointment": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+            "staff_notes": forms.Textarea(attrs={"rows": 4}),
+        }
+        labels = {"staff_notes": "Note to applicant (visible to them)"}
 
 
 class TrackApplicationForm(forms.Form):

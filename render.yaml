@@ -12,3 +12,13 @@ services:
         value: "0"
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      # Demo settings: simulated payments, emails written to the Render logs,
+      # and public carousel images served by Django.
+      - key: PAYMENT_GATEWAY
+        value: mock
+      - key: PAYMENTS_ALLOW_MOCK
+        value: "1"
+      - key: DJANGO_EMAIL_BACKEND
+        value: django.core.mail.backends.console.EmailBackend
+      - key: DJANGO_SERVE_PUBLIC_MEDIA
+        value: "1"

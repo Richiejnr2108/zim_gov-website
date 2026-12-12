@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  {% include "accounts/_auth_art.html" with heading="Create your passport account" %}
+  <div class="auth-form">
+    <h1>Create an account</h1>
+    <p class="muted">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a>.</p>
+
+    <form method="post" class="form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+      <div class="grid-2">
+        {% include "passports/_field.html" with field=form.first_name %}
+        {% include "passports/_field.html" with field=form.last_name %}
+      </div>
+      {% include "passports/_field.html" with field=form.email %}
+      <div class="grid-2">
+        {% include "passports/_field.html" with field=form.phone %}
+        {% include "passports/_field.html" with field=form.national_id_number %}
+      </div>
+      {% include "passports/_field.html" with field=form.password1 %}
+      {% include "passports/_field.html" with field=form.password2 %}
+      <button type="button" class="btn btn-link" data-password-toggle="{{ form.password1.id_for_label }}">Show password</button>
+      {% include "passports/_field.html" with field=form.accept_terms %}
+      <p class="muted">Read the <a href="{% url 'core:page' 'terms' %}">terms of use</a> and <a href="{% url 'core:page' 'privacy' %}">privacy notice</a>.</p>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Create account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

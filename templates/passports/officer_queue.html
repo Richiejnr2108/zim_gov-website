@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Officer portal{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>Officer portal</li></ol>
+{% endblock %}
+{% block content %}
+<p class="eyebrow">Passport office</p>
+<h1>Application queue</h1>
+
+<form method="get" class="search-row" role="search">
+  <label class="visually-hidden" for="q">Search applications</label>
+  <input class="input" id="q" type="search" name="q" value="{{ q }}" placeholder="Reference, name, ID or passport number">
+  {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+<nav class="filters" aria-label="Filter by status">
+  <a class="chip{% if not status %} is-active{% endif %}" href="?q={{ q|urlencode }}">All</a>
+  {% for value, label, count in statuses %}
+    <a class="chip{% if status == value %} is-active{% endif %}" href="?status={{ value }}&q={{ q|urlencode }}">{{ label }} <small>{{ count }}</small></a>
+  {% endfor %}
+</nav>
+
+<div class="panel table-wrap">
+  <table class="table">
+    <thead><tr><th>Reference</th><th>Applicant</th><th>Service</th><th>Office</th><th>Status</th><th>Paid</th><th>Submitted</th></tr></thead>
+    <tbody>
+      {% for app in page %}
+        <tr>
+          <td><a href="{% url 'passports:officer_detail' app.reference %}"><strong>{{ app.reference }}</strong></a></td>
+          <td>{{ app.surname }}, {{ app.first_names }}</td>
+          <td>{{ app.get_service_type_display }}</td>
+          <td>{{ app.collection_office.city }}</td>
+          <td><span class="badge badge-{{ app.status }}">{{ app.get_status_display }}</span></td>
+          <td>{% if app.is_paid %}<span class="badge badge-paid">Yes</span>{% else %}<span class="badge">No</span>{% endif %}</td>
+          <td>{{ app.created_at|date:"j M Y" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7">No applications match.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if page.has_other_pages %}
+<nav class="pagination" aria-label="Pages">
+  {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?page={{ page.previous_page_number }}&status={{ status }}&q={{ q|urlencode }}">Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?page={{ page.next_page_number }}&status={{ status }}&q={{ q|urlencode }}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

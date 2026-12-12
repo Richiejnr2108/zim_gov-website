@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Requirements{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>Requirements &amp; fees</li></ol>
+{% endblock %}
 {% block content %}
+<p class="eyebrow">Before you apply</p>
 <h1>Requirements for renewing an expired passport</h1>
+<p class="lead">Get these ready before you start — the application takes about 10 minutes.</p>
 
 <div class="two-col">
   <section class="panel">
@@ -29,15 +34,17 @@
 
 <section class="panel">
   <h2>Service types</h2>
-  <table class="table">
-    <thead><tr><th>Service</th><th>Fee</th><th>Typical processing</th></tr></thead>
-    <tbody>
-      {% for label, fee, duration in services %}
-        <tr><td>{{ label }}</td><td>{{ fee }}</td><td>{{ duration }}</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  <p class="muted">Placeholder figures — confirm current fees with your passport office. Payment is made at the biometrics visit.</p>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Service</th><th>Fee</th><th>Typical processing</th></tr></thead>
+      <tbody>
+        {% for label, fee, duration in services %}
+          <tr><td>{{ label }}</td><td>{{ fee }}</td><td>{{ duration }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Placeholder figures — confirm current fees with your passport office. Pay online from your account after you apply, or at the biometrics visit.</p>
 </section>
 
 <section class="panel">
@@ -51,5 +58,5 @@
   </ul>
 </section>
 
-<p><a class="btn btn-primary" href="{% url 'passports:apply' %}">I'm ready — start my application</a></p>
+<p><a class="btn btn-primary btn-lg" href="{% url 'passports:apply' %}">I'm ready — start my application</a></p>
 {% endblock %}

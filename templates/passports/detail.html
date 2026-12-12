@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Application {{ application.reference }}{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li><a href="{% url 'accounts:dashboard' %}">My applications</a></li><li>{{ application.reference }}</li></ol>
+{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <p class="eyebrow">{{ application.get_service_type_display }} renewal</p>
+    <h1 class="ref">{{ application.reference }}</h1>
+  </div>
+  {% if is_officer %}<a class="btn btn-ghost" href="{% url 'passports:officer_detail' application.reference %}">Open in officer portal</a>{% endif %}
+</div>
+
+<div class="layout-aside">
+  <div>
+    <section class="panel">
+      <h2>Progress</h2>
+      {% include "passports/_progress.html" %}
+      {% if application.biometrics_appointment %}
+        <div class="alert alert-warning">Biometrics appointment: <strong>{{ application.biometrics_appointment|date:"l j F Y, H:i" }}</strong> at {{ application.collection_office.name }}. Bring your original expired passport and national ID.</div>
+      {% endif %}
+      {% if application.staff_notes %}
+        <div class="alert alert-info"><strong>Note from the passport office:</strong> {{ application.staff_notes|linebreaksbr }}</div>
+      {% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Application details</h2>
+      <dl class="dl">
+        <dt>Name</dt><dd>{{ application.full_name }}</dd>
+        <dt>Date of birth</dt><dd>{{ application.date_of_birth|date:"j F Y" }}</dd>
+        <dt>National ID</dt><dd>{{ application.national_id_number }}</dd>
+        <dt>Expired passport</dt><dd>{{ application.old_passport_number }} (expired {{ application.old_passport_expiry_date|date:"j M Y" }})</dd>
+        <dt>Email</dt><dd>{{ application.email }}</dd>
+        <dt>Phone</dt><dd>{{ application.phone }}</dd>
+        <dt>Collection office</dt><dd>{{ application.collection_office }}</dd>
+        <dt>Submitted</dt><dd>{{ application.created_at|date:"j F Y, H:i" }}</dd>
+      </dl>
+      <h3>Documents</h3>
+      <div class="doc-links">
+        <a class="chip" href="{% url 'passports:document' application.reference 'photo' %}">Photo</a>
+        <a class="chip" href="{% url 'passports:document' application.reference 'old_passport_scan' %}">Passport scan</a>
+        <a class="chip" href="{% url 'passports:document' application.reference 'national_id_scan' %}">ID scan</a>
+      </div>
+    </section>
+  </div>
+
+  <aside>
+    <section class="panel">
+      <h3>Payment</h3>
+      {% with paid=application.paid_payment %}
+        {% if paid %}
+          <p><span class="badge badge-paid">Paid</span></p>
+          <p class="muted">US${{ paid.amount }} on {{ paid.paid_at|date:"j M Y" }}<br>Receipt: {{ paid.reference }}</p>
+        {% elif application.can_pay and application.applicant_id == user.pk %}
+          <p class="fee-price">US${{ application.fee_amount }}</p>
+          <form method="post" action="{% url 'payments:start' application.reference %}">
+            {% csrf_token %}
+            <button class="btn btn-gold btn-block" type="submit">Pay now</button>
+          </form>
+          <p class="muted">Or pay at the office during biometrics.</p>
+        {% else %}
+          <p class="muted">No payment due.</p>
+        {% endif %}
+      {% endwith %}
+    </section>
+    <section class="panel">
+      <h3>History</h3>
+      <ol class="timeline">
+        {% for e in application.events.all %}
+          <li><time datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|date:"j M Y, H:i" }}</time>{{ e.message }}</li>
+        {% empty %}
+          <li>No history yet.</li>
+        {% endfor %}
+      </ol>
+    </section>
+  </aside>
+</div>
+{% endblock %}

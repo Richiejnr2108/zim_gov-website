@@ -1,46 +1,196 @@
 {% load static %}<!DOCTYPE html>
-<html lang="en">
+<html lang="en"{% if theme %} data-theme="{{ theme }}"{% endif %} data-prefs-allowed="{{ cookie_preferences_allowed|yesno:'1,0' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Passport Renewal{% endblock %} | {{ SITE_NAME }}</title>
+  <title>{% block title %}Passport Services{% endblock %} | {{ SITE_NAME }}</title>
+  <meta name="description" content="{% block description %}Renew your expired Zimbabwean passport online: apply, upload documents, pay and track your application.{% endblock %}">
+  <meta name="theme-color" content="#123c2c">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
 </head>
-<body>
-  <div class="flagbar"><span></span><span></span><span></span><span></span><span></span></div>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="{% url 'passports:home' %}">
-        <span class="brand-mark" aria-hidden="true">★</span>
-        <span>
-          <strong>{{ SITE_NAME }}</strong>
-          <small>Passport Renewal Services</small>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="flagbar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <header class="gov-header" data-header>
+    <div class="wrap gov-header-top">
+      <a class="gov-brand" href="{% url 'core:home' %}">
+        <img class="gov-flag" src="{% static 'img/zim-flag.svg' %}" alt="Flag of Zimbabwe" width="80" height="40">
+        <img class="gov-emblem" src="{% static 'img/emblem.svg' %}" alt="" width="64" height="64">
+        <span class="gov-wordmark">
+          <strong>Passports.Zim.Gov</strong>
+          <small>Republic of Zimbabwe · Passport Services</small>
         </span>
       </a>
-      <nav class="nav">
-        <a href="{% url 'passports:home' %}">Home</a>
-        <a href="{% url 'passports:requirements' %}">Requirements</a>
-        <a href="{% url 'passports:apply' %}">Apply</a>
-        <a href="{% url 'passports:track' %}">Track</a>
-      </nav>
+
+      <div class="gov-utility">
+        <ul class="utility-links">
+          <li><a href="{% url 'core:page' 'about' %}">About</a></li>
+          <li><a href="{% url 'core:contact' %}">Contacts</a></li>
+          <li><a href="{% url 'core:faq' %}">Help</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'accounts:dashboard' %}">My Applications</a></li>
+            {% if is_officer %}<li><a href="{% url 'passports:officer_queue' %}">Officer Portal</a></li>{% endif %}
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="utility-btn">Sign out</button></form>
+            </li>
+          {% else %}
+            <li><a href="{% url 'accounts:login' %}">Login</a></li>
+          {% endif %}
+          <li>
+            <button type="button" class="theme-toggle" data-theme-toggle data-url="{% url 'core:set_theme' %}" aria-label="Switch light or dark mode">
+              <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+              <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+            </button>
+          </li>
+        </ul>
+        <form class="gov-search" action="{% url 'core:search' %}" method="get" role="search">
+          <label class="visually-hidden" for="site-search">Search passport services</label>
+          <input id="site-search" type="search" name="q" placeholder="Search passports.zim.gov" value="{{ request.GET.q|default:'' }}">
+          <button type="submit" aria-label="Search">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
     </div>
+
+    <nav id="primary-nav" class="gov-nav" aria-label="Main">
+      <div class="wrap">
+        <form class="gov-search gov-search-mobile" action="{% url 'core:search' %}" method="get" role="search">
+          <label class="visually-hidden" for="site-search-m">Search</label>
+          <input id="site-search-m" type="search" name="q" placeholder="Search passports.zim.gov">
+          <button type="submit" aria-label="Search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        </form>
+        <ul class="nav-list">
+          <li class="has-dropdown">
+            <button type="button" class="nav-dropdown-btn" aria-expanded="false" data-dropdown>
+              Zimbabwe Passports <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="dropdown">
+              <li><a href="{% url 'passports:apply' %}"><strong>Renew an expired passport</strong><span>Apply online in about 10 minutes</span></a></li>
+              <li><a href="{% url 'passports:requirements' %}"><strong>Requirements &amp; fees</strong><span>Documents, photo rules, costs</span></a></li>
+              <li><a href="{% url 'passports:track' %}"><strong>Track an application</strong><span>With your reference and ID number</span></a></li>
+              <li><a href="{% url 'accounts:dashboard' %}"><strong>Pay your fee online</strong><span>From your applications dashboard</span></a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'passports:requirements' %}">Requirements &amp; Fees</a></li>
+          <li><a href="{% url 'passports:track' %}">Track an Application</a></li>
+          <li><a href="{% url 'core:contact' %}">Passport Offices</a></li>
+          <li><a href="{% url 'core:notices' %}">News &amp; Notices</a></li>
+          <li class="has-dropdown">
+            <button type="button" class="nav-dropdown-btn" aria-expanded="false" data-dropdown>
+              Help &amp; Support <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="dropdown dropdown-right">
+              <li><a href="{% url 'core:faq' %}"><strong>Frequently asked questions</strong></a></li>
+              <li><a href="{% url 'core:contact' %}"><strong>Contact a passport office</strong></a></li>
+              <li><a href="{% url 'core:page' 'accessibility' %}"><strong>Accessibility</strong></a></li>
+              <li><a href="{% url 'core:cookies' %}"><strong>Cookie settings</strong></a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="utility-links utility-mobile">
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'accounts:dashboard' %}">My Applications</a></li>
+            <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
+            {% if is_officer %}<li><a href="{% url 'passports:officer_queue' %}">Officer Portal</a></li>{% endif %}
+            <li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="utility-btn">Sign out</button></form></li>
+          {% else %}
+            <li><a href="{% url 'accounts:login' %}">Login</a></li>
+            <li><a href="{% url 'accounts:signup' %}">Create account</a></li>
+          {% endif %}
+          <li><a href="{% url 'core:page' 'about' %}">About</a></li>
+          <li><a href="{% url 'core:contact' %}">Contacts</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
-  <main class="wrap main">
-    {% if messages %}
-      {% for message in messages %}
-        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-      {% endfor %}
-    {% endif %}
-    {% block content %}{% endblock %}
+  <main id="main" tabindex="-1">
+    {% block full_width %}{% endblock %}
+    {% block main %}
+    <div class="wrap main">
+      {% block breadcrumbs %}{% endblock %}
+      {% if messages %}
+        <div class="messages" role="status">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </div>
+    {% endblock %}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p><strong>{{ SITE_NAME }}</strong> — online renewal of expired Zimbabwean passports.</p>
-      <p class="muted">Prototype portal. Fees and processing times shown are placeholders until confirmed by the Registrar General.</p>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="gov-brand gov-brand-sm" href="{% url 'core:home' %}">
+          <img class="gov-emblem" src="{% static 'img/emblem.svg' %}" alt="" width="52" height="52">
+          <span class="gov-wordmark"><strong>Passports.Zim.Gov</strong><small>Republic of Zimbabwe · Passport Services</small></span>
+        </a>
+        <p>Online renewal of expired Zimbabwean passports — apply, pay and track from anywhere.</p>
+        <p class="footer-pay">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Secure online payments via our banking partner (CBZ integration in progress)
+        </p>
+      </div>
+      <div>
+        <h2 class="footer-title">Passports</h2>
+        <ul>
+          <li><a href="{% url 'passports:apply' %}">Renew a passport</a></li>
+          <li><a href="{% url 'passports:requirements' %}">Requirements &amp; fees</a></li>
+          <li><a href="{% url 'passports:track' %}">Track an application</a></li>
+          <li><a href="{% url 'accounts:dashboard' %}">My applications</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Help</h2>
+        <ul>
+          <li><a href="{% url 'core:faq' %}">Frequently asked questions</a></li>
+          <li><a href="{% url 'core:contact' %}">Contact &amp; offices</a></li>
+          <li><a href="{% url 'core:notices' %}">News &amp; notices</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">About</h2>
+        <ul>
+          {% for p in footer_pages %}<li><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></li>{% endfor %}
+          <li><a href="{% url 'core:cookies' %}">Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© {% now "Y" %} {{ SITE_NAME }} · Prototype — not an official government service. Fees shown are placeholders.</span>
+      <span class="footer-made"><img src="{% static 'img/zim-flag.svg' %}" alt="" width="24" height="12"> Built for the people of Zimbabwe</span>
     </div>
   </footer>
+
+  {% if not cookie_consent_given %}
+  <section class="cookie-banner" aria-label="Cookies on {{ SITE_NAME }}" data-cookie-banner>
+    <div class="wrap cookie-inner">
+      <div>
+        <h2>Cookies on {{ SITE_NAME }}</h2>
+        <p>We use essential cookies to keep you signed in and protect forms. We'd also like to set optional cookies to remember your preferences. <a href="{% url 'core:cookies' %}">Read about cookies</a>.</p>
+      </div>
+      <form method="post" action="{% url 'core:cookie_consent' %}" class="cookie-actions">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn btn-primary" name="choice" value="accept">Accept all cookies</button>
+        <button class="btn btn-ghost" name="choice" value="reject">Essential only</button>
+        <a class="btn btn-link" href="{% url 'core:cookies' %}">Manage</a>
+      </form>
+    </div>
+  </section>
+  {% endif %}
 
   {% include "chatbot/widget.html" %}
   <script src="{% static 'js/chatbot.js' %}" defer></script>

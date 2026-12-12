@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<div class="error-page">
+  <p class="error-code">403</p>
+  <h1>You don't have access to this page</h1>
+  <p class="lead">This area is restricted. If you think you should have access, ask your administrator to add you to the right role.</p>
+  <div class="actions actions-center"><a class="btn btn-primary" href="{% url 'core:home' %}">Go to the home page</a></div>
+</div>
+{% endblock %}

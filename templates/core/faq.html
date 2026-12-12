@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Frequently asked questions{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>FAQ</li></ol>
+{% endblock %}
+{% block content %}
+<div class="layout-aside">
+  <div>
+    <h1>Frequently asked questions</h1>
+    <p class="lead">Answers to the questions we're asked most about renewing an expired passport.</p>
+    <div class="accordion">
+      {% for f in faqs %}
+        <details><summary>{{ f.question }}</summary><p>{{ f.answer|linebreaksbr }}</p></details>
+      {% empty %}
+        <p>No questions published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="panel">
+    <h3>Still stuck?</h3>
+    <p class="muted">Ask the passport assistant (bottom right), or contact your nearest office.</p>
+    <a class="btn btn-ghost btn-block" href="{% url 'core:contact' %}">Contact &amp; offices</a>
+  </aside>
+</div>
+{% endblock %}

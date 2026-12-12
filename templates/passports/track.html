@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Track your application{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>Track</li></ol>
+{% endblock %}
 {% block content %}
 <h1>Track your application</h1>
+<p class="lead">Enter your reference and national ID number.{% if user.is_authenticated %} Or see everything in <a href="{% url 'accounts:dashboard' %}">My applications</a>.{% else %} Signed-in users can see full details in <a href="{% url 'accounts:dashboard' %}">My applications</a>.{% endif %}</p>
 
 <form method="post" class="form panel narrow">
   {% csrf_token %}
@@ -14,20 +18,7 @@
 <section class="panel">
   <h2>{{ application.reference }}</h2>
   <p>Applicant: <strong>{{ application.full_name }}</strong> · Service: {{ application.get_service_type_display }}</p>
-
-  {% if application.status == "rejected" %}
-    <div class="alert alert-error">Status: {{ application.get_status_display }}</div>
-  {% else %}
-    <ol class="progress" data-step="{{ application.progress_step }}">
-      <li class="{% if application.progress_step >= 1 %}done{% endif %}">Submitted</li>
-      <li class="{% if application.progress_step >= 2 %}done{% endif %}">Under review</li>
-      <li class="{% if application.progress_step >= 3 %}done{% endif %}">Biometrics</li>
-      <li class="{% if application.progress_step >= 4 %}done{% endif %}">Printing</li>
-      <li class="{% if application.progress_step >= 5 %}done{% endif %}">Ready</li>
-    </ol>
-    <p>Current status: <strong>{{ application.get_status_display }}</strong></p>
-  {% endif %}
-
+  {% include "passports/_progress.html" %}
   <p>Collection office: {{ application.collection_office }}</p>
   {% if application.biometrics_appointment %}
     <p>Biometrics appointment: <strong>{{ application.biometrics_appointment|date:"l j F Y, H:i" }}</strong></p>

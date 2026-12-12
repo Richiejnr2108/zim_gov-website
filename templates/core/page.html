@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block description %}{{ page.summary|default:page.title }}{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>{{ page.title }}</li></ol>
+{% endblock %}
+{% block content %}
+<article class="prose">
+  {% if page.hero_image %}<div class="page-hero"><img src="{{ page.hero_image.url }}" alt=""></div>{% endif %}
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+  {% for kind, text in page.blocks %}
+    {% if kind == "h" %}<h2>{{ text }}</h2>{% else %}<p>{{ text|linebreaksbr }}</p>{% endif %}
+  {% endfor %}
+  <p class="muted">Last updated {{ page.updated_at|date:"j F Y" }}</p>
+</article>
+{% endblock %}

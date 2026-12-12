@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My applications{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>My applications</li></ol>
+{% endblock %}
+{% block content %}
+<div class="section-head">
+  <div>
+    <p class="eyebrow">My account</p>
+    <h1>Hello, {{ user.first_name|default:user.username }}</h1>
+    <p class="muted">Here are your passport applications. Signed in as {{ user.email|default:user.username }}.</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'passports:apply' %}">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New application
+  </a>
+</div>
+
+{% for app in applications %}
+  <article class="panel app-card">
+    <div>
+      <h3><a href="{% url 'passports:detail' app.reference %}">{{ app.reference }}</a></h3>
+      <p class="meta">
+        {{ app.get_service_type_display }} renewal · {{ app.collection_office.name }} · submitted {{ app.created_at|date:"j M Y" }}
+      </p>
+      <p class="meta">
+        <span class="badge badge-{{ app.status }}">{{ app.get_status_display }}</span>
+        {% if app.is_paid %}<span class="badge badge-paid">Paid</span>{% elif app.can_pay %}<span class="badge badge-pending">Payment due · US${{ app.fee_amount }}</span>{% endif %}
+      </p>
+    </div>
+    <div class="actions">
+      {% if app.can_pay %}
+        <form method="post" action="{% url 'payments:start' app.reference %}">
+          {% csrf_token %}
+          <button class="btn btn-gold btn-sm" type="submit">Pay now</button>
+        </form>
+      {% endif %}
+      <a class="btn btn-ghost btn-sm" href="{% url 'passports:detail' app.reference %}">View details</a>
+    </div>
+  </article>
+{% empty %}
+  <div class="panel empty">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg>
+    <h2>No applications yet</h2>
+    <p class="muted">When you apply to renew your passport, it will appear here.</p>
+    <a class="btn btn-primary" href="{% url 'passports:apply' %}">Start an application</a>
+  </div>
+{% endfor %}
+{% endblock %}

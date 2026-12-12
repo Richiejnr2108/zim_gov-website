@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a2a12"/>
+      <stop offset=".5" stop-color="#c8651b"/>
+      <stop offset="1" stop-color="#f7c66b"/>
+    </linearGradient>
+    <pattern id="bricks" width="36" height="16" patternUnits="userSpaceOnUse">
+      <rect width="36" height="16" fill="#9a7a5a"/>
+      <path d="M0 15.5h36M18 0v8M0 8h36M9 8v8M27 8v8" stroke="#6b5038" stroke-width="2"/>
+    </pattern>
+    <pattern id="bricks2" width="30" height="13" patternUnits="userSpaceOnUse">
+      <rect width="30" height="13" fill="#8a6b4d"/>
+      <path d="M0 12.5h30M15 0v6.5M0 6.5h30M7 6.5v6.5M22 6.5v6.5" stroke="#5e4530" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <circle cx="1350" cy="430" r="110" fill="#ffe7a8" opacity=".85"/>
+  <!-- hills -->
+  <path d="M0 470 C250 410 450 450 700 420 S1200 390 1600 440 L1600 700 L0 700Z" fill="#7a5a2c" opacity=".6"/>
+  <!-- conical tower -->
+  <path d="M1040 560 L1060 250 Q1090 226 1120 250 L1140 560Z" fill="url(#bricks)"/>
+  <path d="M1060 250 Q1090 226 1120 250" fill="none" stroke="#6b5038" stroke-width="4"/>
+  <!-- great enclosure wall -->
+  <path d="M760 560 L760 400 Q980 340 1300 380 L1300 560Z" fill="url(#bricks2)"/>
+  <path d="M760 400 Q980 340 1300 380" fill="none" stroke="#5e4530" stroke-width="5"/>
+  <g stroke="#3d2c1c" stroke-width="5" fill="none" opacity=".55">
+    <path d="M800 420l20-10 20 10 20-10 20 10 20-10 20 10 20-10 20 10 20-10 20 10 20-10 20 10"/>
+  </g>
+  <!-- acacia -->
+  <g fill="#2b1d10">
+    <path d="M1440 600 L1452 470 L1462 470 L1470 600Z"/>
+    <path d="M1452 480 L1410 440 L1418 436 L1456 470Z"/>
+    <path d="M1460 478 L1500 436 L1506 442 L1466 482Z"/>
+    <ellipse cx="1455" cy="425" rx="120" ry="26"/>
+    <ellipse cx="1395" cy="440" rx="60" ry="16"/>
+    <ellipse cx="1520" cy="438" rx="60" ry="16"/>
+  </g>
+  <!-- savanna -->
+  <path d="M0 540 C300 520 600 560 900 545 S1400 520 1600 550 L1600 700 L0 700Z" fill="#5c4120"/>
+  <path d="M0 600 C350 580 700 620 1000 600 S1400 590 1600 610 L1600 700 L0 700Z" fill="#3e2b14"/>
+  <g stroke="#3e2b14" stroke-width="3">
+    <path d="M700 548l-6-26M712 548l4-24M980 545l-8-22M992 545l6-26M1210 538l-6-24M1222 538l5-20"/>
+  </g>
+  <g fill="#2b1d10" opacity=".8">
+    <path d="M300 230q10-8 20 0q10-8 20 0" stroke="#2b1d10" stroke-width="3" fill="none"/>
+    <path d="M360 200q8-6 16 0q8-6 16 0" stroke="#2b1d10" stroke-width="3" fill="none"/>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 import secrets
 from datetime import date
 
+from django.conf import settings
 from django.core.validators import RegexValidator
 from django.db import models
 from django.utils import timezone
@@ -61,6 +62,10 @@ class RenewalApplication(models.Model):
         MALE = "M", "Male"
 
     reference = models.CharField(max_length=20, unique=True, default=generate_reference, editable=False)
+    applicant = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True,
+        related_name="applications", help_text="Account that submitted the application.",
+    )
 
     # Personal details
     first_names = models.CharField(max_length=120)
@@ -112,6 +117,30 @@ class RenewalApplication(models.Model):
     def days_since_expiry(self):
         return (date.today() - self.old_passport_expiry_date).days
 
+    def can_be_viewed_by(self, user):
+        """Authorization rule: the applicant themself, or a passport officer."""
+        if not user.is_authenticated:
+            return False
+        return self.applicant_id == user.pk or user.has_perm("passports.view_renewalapplication")
+
+    @property
+    def fee_amount(self):
+        from chatbot.knowledge import FEE_AMOUNTS
+        return FEE_AMOUNTS[self.service_type]
+
+    @property
+    def paid_payment(self):
+        # Uses the prefetch cache when the view prefetched payments.
+        return next((p for p in self.payments.all() if p.status == "paid"), None)
+
+    @property
+    def is_paid(self):
+        return self.paid_payment is not None
+
+    @property
+    def can_pay(self):
+        return not self.is_paid and self.status not in (self.Status.REJECTED, self.Status.COLLECTED)
+
     @property
     def progress_step(self):
         """1-5 index for the progress bar on the tracking page."""
@@ -127,3 +156,20 @@ class RenewalApplication(models.Model):
         if self.status in order:
             return order.index(self.status) + 1
         return 0
+
+
+class ApplicationEvent(models.Model):
+    """Audit trail: who changed what, and when. Shown to the applicant as a timeline."""
+
+    application = models.ForeignKey(RenewalApplication, on_delete=models.CASCADE, related_name="events")
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+    from_status = models.CharField(max_length=24, blank=True)
+    to_status = models.CharField(max_length=24, blank=True)
+    message = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self):
+        return f"{self.application.reference}: {self.message}"

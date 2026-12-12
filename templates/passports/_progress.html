@@ -1,0 +1,12 @@
+{% if application.status == "rejected" %}
+  <div class="alert alert-error">Status: {{ application.get_status_display }}</div>
+{% else %}
+  <ol class="progress" aria-label="Application progress">
+    <li class="{% if application.progress_step >= 1 %}done{% endif %}">Submitted</li>
+    <li class="{% if application.progress_step >= 2 %}done{% endif %}">Under review</li>
+    <li class="{% if application.progress_step >= 3 %}done{% endif %}">Biometrics</li>
+    <li class="{% if application.progress_step >= 4 %}done{% endif %}">Printing</li>
+    <li class="{% if application.progress_step >= 5 %}done{% endif %}">Ready</li>
+  </ol>
+  <p>Current status: <span class="badge badge-{{ application.status }}">{{ application.get_status_display }}</span></p>
+{% endif %}

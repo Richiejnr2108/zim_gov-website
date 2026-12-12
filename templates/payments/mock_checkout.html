@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Payment simulator{% endblock %}
+{% block content %}
+<div class="gateway">
+  <div class="alert alert-warning"><strong>Development simulator.</strong> No real money moves. In production this step happens on the bank's secure payment page (CBZ).</div>
+  <div class="gateway-head">
+    <strong>Secure checkout</strong>
+    <span class="tag tag-gold">Test mode</span>
+  </div>
+  <div class="panel">
+    <p class="muted">Paying Zim.gov Passport Services</p>
+    <p class="amount">{{ payment.currency }} {{ payment.amount }}</p>
+    <dl class="dl">
+      <dt>Application</dt><dd>{{ payment.application.reference }}</dd>
+      <dt>Payment ref</dt><dd>{{ payment.reference }}</dd>
+      <dt>Service</dt><dd>{{ payment.application.get_service_type_display }}</dd>
+    </dl>
+    <form method="post" class="actions">
+      {% csrf_token %}
+      <button class="btn btn-primary btn-lg btn-block" name="action" value="pay">Simulate successful payment</button>
+      <button class="btn btn-ghost btn-block" name="action" value="decline">Simulate declined card</button>
+      <button class="btn btn-link btn-block" name="action" value="cancel">Cancel and return</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Contact &amp; passport offices{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>Contact</li></ol>
+{% endblock %}
+{% block content %}
+<h1>Contact &amp; passport offices</h1>
+<p class="lead">Visit or call your nearest passport office, Monday to Friday, 8:00–16:30. Have your ZP- reference ready if you've already applied.</p>
+
+<div class="two-col">
+  <section class="panel">
+    <h2>Before you get in touch</h2>
+    <ul class="checklist">
+      <li>Check your progress on <a href="{% url 'passports:track' %}">Track an application</a></li>
+      <li>Read the <a href="{% url 'core:faq' %}">frequently asked questions</a></li>
+      <li>Ask the passport assistant (bottom right of every page)</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Lost or stolen passport?</h2>
+    <p>This online service is only for expired passports you still have. Report a lost or stolen passport to the police, then visit an office in person with the police report.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Passport offices</h2>
+  <ul class="office-list">
+    {% for office in offices %}
+      <li><strong>{{ office.name }}</strong><span>{{ office.address|default:office.city }}</span></li>
+    {% empty %}
+      <li>No offices listed yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

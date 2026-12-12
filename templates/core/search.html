@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Search{% if q %}: {{ q }}{% endif %}{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>Search</li></ol>
+{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1>Search</h1>
+  <form class="search-row" action="{% url 'core:search' %}" method="get" role="search">
+    <label class="visually-hidden" for="q">Search</label>
+    <input class="input" id="q" type="search" name="q" value="{{ q }}" placeholder="e.g. fees, photo, track">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  {% if q %}
+    <p class="muted">{{ results|length }} result{{ results|length|pluralize }} for “{{ q }}”</p>
+    <ul class="news-list">
+      {% for r in results %}
+        <li>
+          <time>{{ r.kind }}</time>
+          <a href="{{ r.url }}">{{ r.title }}</a>
+          {% if r.summary %}<p>{{ r.summary|truncatewords:30 }}</p>{% endif %}
+        </li>
+      {% empty %}
+        <li>No results. Try another word, or <a href="{% url 'core:faq' %}">browse the FAQs</a>.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

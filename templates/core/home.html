@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Renew Your Zimbabwean Passport{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block full_width %}
+<section class="gov-hero" data-carousel data-interval="8000" aria-roledescription="carousel" aria-label="Featured">
+  <div class="gov-hero-slides">
+    {% for slide in slides %}
+      <div class="slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ slides|length }}">
+        <img class="slide-img" src="{{ slide.image_url }}" alt="{{ slide.image_alt }}" {% if not forloop.first %}loading="lazy"{% endif %}>
+      </div>
+    {% empty %}
+      <div class="slide is-active"><img class="slide-img" src="{% static 'img/slides/hero-passport.svg' %}" alt=""></div>
+    {% endfor %}
+  </div>
+
+  <div class="wrap gov-hero-inner">
+    <ol class="breadcrumbs breadcrumbs-light">
+      <li><a href="{% url 'core:home' %}">Home</a></li>
+      <li><a href="{% url 'passports:requirements' %}">Zimbabwe Passports</a></li>
+      <li>Renew an Expired Passport</li>
+    </ol>
+
+    <div class="gov-hero-copy">
+      <p class="hero-lang">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg>
+        English · <span title="Coming soon">Shona</span> · <span title="Coming soon">Ndebele</span> <small>(translations coming soon)</small>
+      </p>
+      {% for slide in slides %}
+        <div class="hero-text{% if forloop.first %} is-active{% endif %}" data-slide-text>
+          <h1>{{ slide.title }}</h1>
+          {% if slide.text %}<p>{{ slide.text }}</p>{% endif %}
+          {% if slide.cta_url %}<a class="hero-link" href="{{ slide.cta_url }}">{{ slide.cta_label|default:"Find out more" }} <span aria-hidden="true">→</span></a>{% endif %}
+        </div>
+      {% empty %}
+        <div class="hero-text is-active" data-slide-text>
+          <h1>Renew Your Zimbabwean Passport</h1>
+          <p>Apply online, upload your documents, pay and track your application.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="carousel-controls">
+      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous slide">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="carousel-dots" data-carousel-dots></div>
+      <button type="button" class="carousel-btn" data-carousel-next aria-label="Next slide">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button type="button" class="carousel-btn carousel-pause" data-carousel-pause aria-label="Pause slideshow">
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-carousel-live></p>
+</section>
+{% endblock %}
+
+{% block main %}
+<div class="home-body">
+  <div class="wrap">
+    {% if messages %}
+      <div class="messages" role="status">{% for message in messages %}<div class="alert alert-{{ message.tags }}">{{ message }}</div>{% endfor %}</div>
+    {% endif %}
+
+    <section class="link-cards" aria-label="Passport services">
+      <a class="link-card" href="{% url 'passports:apply' %}">
+        <h2>Renew an Expired Passport</h2>
+        <p>Your passport has expired and you still have it. Apply online, upload your documents and choose where to collect.</p>
+        <span class="link-card-go" aria-hidden="true">→</span>
+      </a>
+      <a class="link-card" href="{% url 'passports:track' %}">
+        <h2>Track Your Application</h2>
+        <p>Check the status of your renewal with your ZP- reference number and national ID number.</p>
+        <span class="link-card-go" aria-hidden="true">→</span>
+      </a>
+      <a class="link-card" href="{% url 'passports:requirements' %}">
+        <h2>Requirements, Fees &amp; Photos</h2>
+        <p>The documents you need, photo rules, fees for each service and how long it takes.</p>
+        <span class="link-card-go" aria-hidden="true">→</span>
+      </a>
+      <a class="link-card" href="{% url 'accounts:dashboard' %}">
+        <h2>Pay Your Passport Fee</h2>
+        <p>Pay securely online from your account after you submit your application.</p>
+        <span class="link-card-go" aria-hidden="true">→</span>
+      </a>
+      <a class="link-card" href="{% url 'core:contact' %}">
+        <h2>Find a Passport Office</h2>
+        <p>Where to go for biometrics and to collect your new passport, with opening hours.</p>
+        <span class="link-card-go" aria-hidden="true">→</span>
+      </a>
+      <a class="link-card" href="{% url 'core:faq' %}">
+        <h2>Lost, Stolen or Damaged?</h2>
+        <p>What to do if you no longer have your passport, and answers to common questions.</p>
+        <span class="link-card-go" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    {% for n in notices %}
+      {% if n.level == "warning" %}
+        <aside class="gov-alert" role="note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg>
+          <div><strong>{{ n.title }}</strong><p>{{ n.body }}</p></div>
+        </aside>
+      {% endif %}
+    {% endfor %}
+
+    <section class="home-section two-pane">
+      <div>
+        <h2 class="serif-heading">How to Renew Your Passport</h2>
+        <ol class="gov-steps">
+          <li>
+            <h3>Create an account</h3>
+            <p>Sign up with your email address. Your application and documents stay private to you.</p>
+          </li>
+          <li>
+            <h3>Fill in the form and upload documents</h3>
+            <p>A scan of your expired passport's bio-data page, your national ID and a recent colour photo.</p>
+          </li>
+          <li>
+            <h3>Pay the fee</h3>
+            <p>Pay online from your account, or at the passport office during biometrics.</p>
+          </li>
+          <li>
+            <h3>Attend biometrics</h3>
+            <p>When your status says <em>Awaiting biometrics</em>, visit your chosen office with your original documents.</p>
+          </li>
+          <li>
+            <h3>Collect your new passport</h3>
+            <p>We'll show <em>Ready for collection</em> on your application when it's ready.</p>
+          </li>
+        </ol>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg btn-square" href="{% url 'passports:apply' %}">Start Your Application</a>
+          {% if not user.is_authenticated %}<a class="btn btn-ghost btn-lg btn-square" href="{% url 'accounts:signup' %}">Create an Account</a>{% endif %}
+        </div>
+      </div>
+
+      <aside class="side-box">
+        <h2 class="serif-heading">Can I Renew Online?</h2>
+        <form data-checker data-apply-url="{% url 'passports:apply' %}" data-contact-url="{% url 'core:contact' %}">
+          <fieldset>
+            <legend>Has your passport already expired?</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="expired" value="yes"> Yes</label>
+              <label><input type="radio" name="expired" value="no"> No, still valid</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Do you still have the passport?</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="has_passport" value="yes"> Yes</label>
+              <label><input type="radio" name="has_passport" value="no"> No, lost or stolen</label>
+            </div>
+          </fieldset>
+          <div class="checker-result" data-checker-result aria-live="polite" hidden></div>
+        </form>
+      </aside>
+    </section>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="serif-heading">Passport Fees and Processing Times</h2>
+      <p class="band-lead">Processing time starts after your biometrics appointment.</p>
+      <div class="fee-row">
+        {% for s in services %}
+          <div class="fee-col">
+            <h3>{{ s.label }}</h3>
+            <p class="fee-price">{{ s.fee }}</p>
+            <p>About {{ s.time|cut:"about " }}</p>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="muted">Placeholder figures — confirm current fees with your passport office. <a href="{% url 'passports:requirements' %}">See full requirements</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="home-section two-pane">
+      <div>
+        <h2 class="serif-heading">News and Updates</h2>
+        <ul class="news-list">
+          {% for n in notices %}
+            <li>
+              <time datetime="{{ n.published_at|date:'c' }}">{{ n.published_at|date:"F j, Y" }}</time>
+              <a href="{% url 'core:notices' %}">{{ n.title }}</a>
+              <p>{{ n.body|truncatewords:28 }}</p>
+            </li>
+          {% empty %}
+            <li>No news yet.</li>
+          {% endfor %}
+        </ul>
+        <a class="more-link" href="{% url 'core:notices' %}">All news and notices →</a>
+      </div>
+      <div>
+        <h2 class="serif-heading">Frequently Asked Questions</h2>
+        <div class="accordion">
+          {% for f in faqs %}
+            <details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>
+          {% endfor %}
+        </div>
+        <a class="more-link" href="{% url 'core:faq' %}">See all questions →</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="help-strip">
+    <div class="wrap help-strip-inner">
+      <div>
+        <h2 class="serif-heading">Need Help?</h2>
+        <p>Ask the Passport Assistant at the bottom right of the page, or contact your nearest passport office Monday to Friday, 8:00–16:30.</p>
+      </div>
+      <a class="btn btn-gold btn-lg btn-square" href="{% url 'core:contact' %}">Contact Us</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

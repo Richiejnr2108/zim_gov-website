@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Cookies{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>Cookies</li></ol>
+{% endblock %}
+{% block content %}
+<div class="prose">
+  <h1>Cookies on {{ SITE_NAME }}</h1>
+  <p class="lead">Cookies are small files saved on your device. We use as few as possible and never use them for advertising.</p>
+
+  <form method="post" class="panel">
+    {% csrf_token %}
+    <h2>Cookie settings</h2>
+
+    <div class="toggle-row">
+      <div>
+        <strong>Strictly necessary</strong>
+        <p>Keep you signed in, protect forms from forgery and remember your cookie choice. These are always on.</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked disabled aria-label="Strictly necessary cookies (always on)"><span></span></label>
+    </div>
+
+    {% for c in categories %}
+      <div class="toggle-row">
+        <div>
+          <strong>{{ c.key|capfirst }}</strong>
+          <p>{{ c.description }}</p>
+        </div>
+        <label class="switch"><input type="checkbox" name="{{ c.key }}" {% if c.checked %}checked{% endif %} aria-label="{{ c.key|capfirst }} cookies"><span></span></label>
+      </div>
+    {% endfor %}
+
+    <div class="actions"><button type="submit" class="btn btn-primary">Save cookie settings</button></div>
+  </form>
+
+  <h2>Cookies we set</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Purpose</th><th>Expires</th></tr></thead>
+      <tbody>
+        <tr><td><code>zg_session</code></td><td>Keeps you signed in. Secure, HTTP-only.</td><td>30 minutes of inactivity, or 14 days if you choose “Keep me signed in”</td></tr>
+        <tr><td><code>zg_csrftoken</code></td><td>Protects forms against cross-site request forgery.</td><td>1 year</td></tr>
+        <tr><td><code>zg_cookie_consent</code></td><td>Remembers your cookie choices.</td><td>1 year</td></tr>
+        <tr><td><code>zg_theme</code></td><td>Remembers light or dark mode (only with “Preferences” on).</td><td>1 year</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">We don't use any third-party or advertising cookies.</p>
+</div>
+{% endblock %}

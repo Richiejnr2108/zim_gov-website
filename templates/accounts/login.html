@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  {% include "accounts/_auth_art.html" with heading="Welcome back" %}
+  <div class="auth-form">
+    <h1>Sign in</h1>
+    <p class="muted">New here? <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a> — it takes a minute.</p>
+
+    <form method="post" class="form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "passports/_field.html" with field=form.username %}
+      {% include "passports/_field.html" with field=form.password %}
+      <div class="split">
+        <button type="button" class="btn btn-link" data-password-toggle="{{ form.password.id_for_label }}">Show password</button>
+        <a href="{% url 'accounts:password_reset' %}">Forgotten your password?</a>
+      </div>
+      {% include "passports/_field.html" with field=form.remember_me %}
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Sign in</button>
+    </form>
+    <p class="form-foot">Only use “Keep me signed in” on a device you don't share.</p>
+  </div>
+</div>
+{% endblock %}

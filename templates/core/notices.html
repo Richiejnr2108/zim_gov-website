@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}News &amp; notices{% endblock %}
+{% block breadcrumbs %}
+<ol class="breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a></li><li>News</li></ol>
+{% endblock %}
+{% block content %}
+<h1>News &amp; notices</h1>
+<p class="lead">Service updates from the passport office.</p>
+<div class="notice-grid">
+  {% for n in notices %}
+    <article class="notice{% if n.level == 'warning' %} is-warning{% endif %}">
+      {% if n.image %}<img src="{{ n.image.url }}" alt="" loading="lazy">{% endif %}
+      <div class="notice-body">
+        <time datetime="{{ n.published_at|date:'c' }}">{{ n.published_at|date:"j F Y" }}</time>
+        <h3>{% if n.level == 'warning' %}<span class="tag tag-gold">Important</span>{% endif %}{{ n.title }}</h3>
+        <p>{{ n.body|linebreaksbr }}</p>
+      </div>
+    </article>
+  {% empty %}
+    <p>No news yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

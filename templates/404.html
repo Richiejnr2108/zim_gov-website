@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="error-page">
+  <p class="error-code">404</p>
+  <h1>Page not found</h1>
+  <p class="lead">If you typed the web address, check it is correct. If you followed a link to an application, make sure you're signed in to the right account.</p>
+  <div class="actions actions-center"><a class="btn btn-primary" href="{% url 'core:home' %}">Go to the home page</a></div>
+</div>
+{% endblock %}

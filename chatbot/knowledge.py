@@ -7,11 +7,17 @@ are placeholders: replace them with the current official figures from the
 Registrar General before going live.
 """
 
-FEES = {
-    "ordinary": "US$120",
-    "express": "US$220",
-    "emergency": "US$318",
+from decimal import Decimal
+
+# Amounts actually charged at checkout (US$). FEES below is derived from these
+# so the chatbot, Requirements page and payment page can never disagree.
+FEE_AMOUNTS = {
+    "ordinary": Decimal("120.00"),
+    "express": Decimal("220.00"),
+    "emergency": Decimal("318.00"),
 }
+
+FEES = {key: f"US${amount:,.0f}" for key, amount in FEE_AMOUNTS.items()}
 
 PROCESSING_TIMES = {
     "ordinary": "about 6 weeks",
@@ -76,7 +82,8 @@ INTENTS = {
             f"• Ordinary: {FEES['ordinary']}\n"
             f"• Express: {FEES['express']}\n"
             f"• Emergency: {FEES['emergency']}\n"
-            "Payment is made at the passport office when you attend biometrics. "
+            "You can pay securely online from 'My applications' after you submit, "
+            "or at the passport office when you attend biometrics. "
             "Always confirm the current fee with the office, as fees can change."
         ),
         "quick_replies": ["Processing time", "Start my application"],
