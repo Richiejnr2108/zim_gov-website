@@ -79,7 +79,9 @@ class RenewalFlowTests(ApplicationTestMixin, TestCase):
             r = self.client.get(reverse(name))
             self.assertEqual(r.status_code, 200, name)
             self.assertContains(r, "Zim.gov")
-            self.assertContains(r, "zim-flag.svg")
+            self.assertContains(r, "emblem.svg")
+            self.assertContains(r, "customercare@zimimmigration.gov.zw")
+            self.assertNotContains(r, "zim-flag.svg")
 
     def test_offices_seeded(self):
         self.assertGreaterEqual(PassportOffice.objects.count(), 5)

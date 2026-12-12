@@ -14,7 +14,7 @@ from django.templatetags.static import static
 from django.views.decorators.cache import cache_control
 
 # Bump this when you want every installed copy to drop its old cache.
-CACHE_VERSION = "zimgov-v2"
+CACHE_VERSION = "zimgov-v3"
 
 PRECACHE_STATIC = [
     "css/site.css",
@@ -22,7 +22,6 @@ PRECACHE_STATIC = [
     "js/chatbot.js",
     "js/pwa.js",
     "img/emblem.svg",
-    "img/zim-flag.svg",
     "img/favicon.svg",
     "pwa/icon-192.png",
 ]
@@ -40,8 +39,8 @@ def manifest(request):
         "scope": "/",
         "display": "standalone",
         "orientation": "portrait",
-        "background_color": "#3b2616",
-        "theme_color": "#3b2616",
+        "background_color": "#1F2A33",
+        "theme_color": "#1F2A33",
         "lang": "en",
         "categories": ["government", "utilities"],
         "icons": [
