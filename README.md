@@ -13,7 +13,7 @@ an eligibility checker, step-by-step forms, an account dashboard, a cookie banne
 - Sticky navigation with a dropdown menu, an account menu and a mobile hamburger menu
 - Home page **carousel**: auto-plays, pauses on hover/focus, has a pause button, supports swipe and arrow keys,
   and respects "reduced motion"
-- Light/dark mode, breadcrumbs, a prototype banner, a rich footer, and 403/404/500 pages
+- Light/dark mode, breadcrumbs, an independent-project notice, a rich footer, and 403/404/500 pages
 
 **Content staff can edit in `/admin/` (no code changes)**
 - Carousel slides with **uploadable pictures** (built-in illustrations are used until you upload photos)

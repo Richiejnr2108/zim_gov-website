@@ -14,7 +14,7 @@ from django.templatetags.static import static
 from django.views.decorators.cache import cache_control
 
 # Bump this when you want every installed copy to drop its old cache.
-CACHE_VERSION = "zimgov-v1"
+CACHE_VERSION = "zimgov-v2"
 
 PRECACHE_STATIC = [
     "css/site.css",
@@ -34,14 +34,14 @@ def manifest(request):
         "name": f"{settings.SITE_NAME} Passport Services",
         "short_name": settings.SITE_NAME,
         "description": "Renew an expired Zimbabwean passport: apply, pay and track your application. "
-                       "Student prototype, not an official government service.",
+                       "Independent project, not affiliated with the Government of Zimbabwe.",
         "id": "/",
         "start_url": "/?source=app",
         "scope": "/",
         "display": "standalone",
         "orientation": "portrait",
-        "background_color": "#123c2c",
-        "theme_color": "#123c2c",
+        "background_color": "#3b2616",
+        "theme_color": "#3b2616",
         "lang": "en",
         "categories": ["government", "utilities"],
         "icons": [

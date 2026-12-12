@@ -5,13 +5,17 @@
 
 {% block full_width %}
 <section class="gov-hero" data-carousel data-interval="8000" aria-roledescription="carousel" aria-label="Featured">
+  <picture>
+    <source srcset="{% static 'img/great-zimbabwe.webp' %}" type="image/webp">
+    <img class="hero-bg" src="{% static 'img/great-zimbabwe.jpg' %}" alt="Great Zimbabwe monument at sunset" fetchpriority="high" decoding="async">
+  </picture>
   <div class="gov-hero-slides">
     {% for slide in slides %}
       <div class="slide{% if forloop.first %} is-active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} of {{ slides|length }}">
-        <img class="slide-img" src="{{ slide.image_url }}" alt="{{ slide.image_alt }}" {% if not forloop.first %}loading="lazy"{% endif %}>
+        {% if slide.image %}<img class="slide-img" src="{{ slide.image.url }}" alt="{{ slide.image_alt }}" loading="lazy">{% endif %}
       </div>
     {% empty %}
-      <div class="slide is-active"><img class="slide-img" src="{% static 'img/slides/hero-passport.svg' %}" alt=""></div>
+      <div class="slide is-active"></div>
     {% endfor %}
   </div>
 

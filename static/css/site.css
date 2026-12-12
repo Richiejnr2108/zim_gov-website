@@ -1,51 +1,55 @@
 /* =========================================================================
    Zim.gov Passport Services — site styles
-   Colours come from the flag of Zimbabwe: green, gold, red, black, white.
+   Flag stripe uses the national colours; everything else uses the sunset
+   palette defined below.
    ========================================================================= */
+/* Palette taken from the Great Zimbabwe at sunset: sunset amber, granite
+   stone, earth brown and terracotta. (Variable names kept for compatibility:
+   --green is the main brand colour, --gold the accent.) */
 :root {
-  --green: #006b3f;
-  --green-dark: #004d2d;
-  --green-tint: #e7f4ed;
-  --gold: #ffd200;
-  --gold-dark: #b39300;
-  --red: #c8102e;
-  --red-tint: #fdecee;
-  --black: #111;
+  --green: #a8502a;        /* terracotta: buttons, tags, highlights */
+  --green-dark: #7f3a1c;
+  --green-tint: #fbeee4;
+  --gold: #f4a940;         /* sunset amber accent */
+  --gold-dark: #b8741a;
+  --red: #b3261e;
+  --red-tint: #fdecea;
+  --black: #1a120c;
 
-  --bg: #f5f7f6;
+  --bg: #faf5ee;           /* warm granite stone */
   --surface: #ffffff;
-  --surface-2: #eef2f0;
-  --ink: #17201c;
-  --muted: #56635d;
-  --line: #dbe2de;
-  --input: #a9b6b0;
-  --link: #00663c;
-  --btn-bg: #006b3f;
-  --btn-bg-hover: #004d2d;
+  --surface-2: #f4ebdf;
+  --ink: #2b2018;
+  --muted: #6e5e50;
+  --line: #e8dccb;
+  --input: #bba792;
+  --link: #9b4722;
+  --btn-bg: #a8502a;
+  --btn-bg-hover: #7f3a1c;
   --btn-ink: #fff;
-  --shadow: 0 1px 2px rgba(16, 24, 20, .06), 0 6px 20px rgba(16, 24, 20, .06);
-  --shadow-lg: 0 18px 50px rgba(16, 24, 20, .18);
+  --shadow: 0 1px 2px rgba(43, 28, 16, .06), 0 6px 20px rgba(43, 28, 16, .07);
+  --shadow-lg: 0 18px 50px rgba(43, 28, 16, .2);
   --radius: 14px;
   --radius-sm: 8px;
   --focus: 0 0 0 3px var(--gold), 0 0 0 5px var(--black);
   --wrap: 1240px;
-  --gov: #123c2c;
-  --gov-dark: #0c2a1f;
+  --gov: #3b2616;          /* deep earth brown: header, bands */
+  --gov-dark: #26180d;     /* footer */
   --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1311; --surface: #141c19; --surface-2: #1b2622; --ink: #e6eeea; --muted: #9fb0a8;
-    --line: #2a3732; --input: #4a5b54; --link: #5fd39b; --green-tint: #15302a; --red-tint: #3a1519;
-    --btn-bg: #0e8a53; --btn-bg-hover: #10a061; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+    --bg: #16100b; --surface: #201812; --surface-2: #2b2119; --ink: #f3e9de; --muted: #bba895;
+    --line: #3d3027; --input: #5f4d3f; --link: #f4a970; --green-tint: #3a2418; --red-tint: #3a1715;
+    --btn-bg: #c0612f; --btn-bg-hover: #d4733d; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1311; --surface: #141c19; --surface-2: #1b2622; --ink: #e6eeea; --muted: #9fb0a8;
-  --line: #2a3732; --input: #4a5b54; --link: #5fd39b; --green-tint: #15302a; --red-tint: #3a1519;
-  --btn-bg: #0e8a53; --btn-bg-hover: #10a061; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+  --bg: #16100b; --surface: #201812; --surface-2: #2b2119; --ink: #f3e9de; --muted: #bba895;
+  --line: #3d3027; --input: #5f4d3f; --link: #f4a970; --green-tint: #3a2418; --red-tint: #3a1715;
+  --btn-bg: #c0612f; --btn-bg-hover: #d4733d; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
   color-scheme: dark;
 }
 
@@ -80,9 +84,9 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .flagbar { display: flex; height: 8px; }
 .flagbar span { flex: 1; }
 .flagbar span:nth-child(1), .flagbar span:nth-child(7) { background: #319208; }
-.flagbar span:nth-child(2), .flagbar span:nth-child(6) { background: var(--gold); }
+.flagbar span:nth-child(2), .flagbar span:nth-child(6) { background: #ffd200; }
 .flagbar span:nth-child(3), .flagbar span:nth-child(5) { background: #de2010; }
-.flagbar span:nth-child(4) { background: var(--black); }
+.flagbar span:nth-child(4) { background: #000; }
 
 /* ---------- Government header (travel.state.gov-style layout) ---------- */
 .gov-header { background: var(--gov); color: #fff; position: relative; z-index: 900; }
@@ -93,7 +97,7 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .gov-emblem { width: 64px; height: 64px; flex: none; border-radius: 50%; }
 .gov-wordmark { display: flex; flex-direction: column; min-width: 0; }
 .gov-wordmark strong { font-family: var(--serif); font-size: clamp(1.35rem, 2.6vw, 2.15rem); font-weight: 700; letter-spacing: .005em; line-height: 1.1; }
-.gov-wordmark small { font-family: var(--serif); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: #d8e4de; margin-top: 4px; }
+.gov-wordmark small { font-family: var(--serif); font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: #eedfcf; margin-top: 4px; }
 .gov-brand-sm .gov-emblem { width: 52px; height: 52px; }
 .gov-brand-sm .gov-wordmark strong { font-size: 1.4rem; }
 
@@ -116,10 +120,10 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
 }
 
 .gov-search { display: flex; width: 360px; max-width: 100%; }
-.gov-search input { flex: 1; min-width: 0; border: 0; padding: 11px 14px; font: inherit; font-size: 1rem; background: #fff; color: #17201c; border-radius: 0; }
+.gov-search input { flex: 1; min-width: 0; border: 0; padding: 11px 14px; font: inherit; font-size: 1rem; background: #fff; color: #2b2018; border-radius: 0; }
 .gov-search input:focus { outline: none; box-shadow: inset 0 0 0 3px var(--gold); }
 .gov-search button { width: 56px; border: 0; background: var(--gold); color: var(--black); display: grid; place-items: center; cursor: pointer; }
-.gov-search button:hover { background: #ffe14d; }
+.gov-search button:hover { background: #f7bd62; }
 .gov-search button .icon { width: 22px; height: 22px; stroke-width: 2.6; }
 .gov-search-mobile, .utility-mobile { display: none; }
 
@@ -173,7 +177,7 @@ h3 { font-size: 1.15rem; margin: 0 0 8px; }
   .has-dropdown.is-open > .dropdown { display: block; }
   .gov-header .dropdown a, .dropdown a strong { color: #fff; }
   .gov-header .dropdown a:hover { background: rgba(255,255,255,.08); }
-  .dropdown a span { color: #c9d8d0; }
+  .dropdown a span { color: #dfcdb9; }
   .utility-mobile { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 14px; }
   .utility-mobile li:first-child a { padding-left: 0; }
 }
@@ -200,7 +204,7 @@ main:focus { outline: none; }
 .btn-primary { background: var(--btn-bg); color: var(--btn-ink); box-shadow: 0 2px 0 var(--green-dark); }
 .btn-primary:hover { background: var(--btn-bg-hover); }
 .btn-gold { background: var(--gold); color: var(--black); box-shadow: 0 2px 0 var(--gold-dark); }
-.btn-gold:hover { background: #ffdf3d; }
+.btn-gold:hover { background: #f7bd62; }
 .btn-ghost { border-color: currentColor; color: var(--link); background: transparent; }
 .btn-ghost:hover { background: var(--green-tint); }
 .btn-light { border-color: rgba(255,255,255,.8); color: #fff; background: rgba(255,255,255,.08); }
@@ -216,30 +220,30 @@ main:focus { outline: none; }
 .main-messages { padding-top: 24px; }
 
 /* ---------- Home hero (photo background, serif headline, breadcrumbs) ---------- */
-.gov-hero { position: relative; overflow: hidden; color: #fff; background: #1c3a30; min-height: clamp(440px, 58vh, 560px); display: flex; }
+.gov-hero { position: relative; overflow: hidden; color: #fff; background: #2a1b10; min-height: clamp(440px, 58vh, 560px); display: flex; }
 .gov-hero-slides { position: absolute; inset: 0; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility .9s; }
 .slide.is-active { opacity: 1; visibility: visible; }
 .slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform 8s ease-out; }
 .slide.is-active .slide-img { transform: scale(1); }
 .gov-hero::after { content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(90deg, rgba(14, 44, 33, .92) 0%, rgba(14, 44, 33, .82) 45%, rgba(14, 44, 33, .55) 100%); }
+  background: linear-gradient(90deg, rgba(30, 18, 9, .86) 0%, rgba(30, 18, 9, .62) 48%, rgba(30, 18, 9, .18) 100%); }
 .gov-hero-inner { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; padding-top: 26px; padding-bottom: 26px; }
 .breadcrumbs-light, .breadcrumbs-light a { color: #fff; }
 .breadcrumbs-light { font-size: 1rem; margin: 0; }
-.breadcrumbs-light li:last-child { color: #e6eeea; }
+.breadcrumbs-light li:last-child { color: #f5ece2; }
 .gov-hero-copy { flex: 1; display: grid; align-content: center; padding: 36px 0 24px; max-width: 760px; margin-left: clamp(0px, 6vw, 100px); }
-.hero-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; color: #e6eeea; font-size: .95rem; }
+.hero-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; color: #f5ece2; font-size: .95rem; }
 .hero-lang .icon { width: 20px; height: 20px; flex: none; }
 .lang-opt { white-space: nowrap; padding: 4px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; line-height: 1.4; }
 .lang-opt.is-current { background: rgba(255,255,255,.16); border-color: #fff; font-weight: 700; color: #fff; }
 .lang-opt.is-soon { opacity: .75; }
-.lang-note { flex-basis: 100%; color: #b9cbc2; font-size: .82rem; padding-left: 28px; }
+.lang-note { flex-basis: 100%; color: #d6c0a9; font-size: .82rem; padding-left: 28px; }
 .hero-lang { grid-area: 1 / 1; }
 .hero-text { grid-area: 2 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
 .hero-text.is-active { opacity: 1; visibility: visible; transform: none; }
 .hero-text h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 1.08; letter-spacing: -.01em; margin: 0 0 22px; color: #fff; text-wrap: balance; }
-.hero-text p { font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.5; color: #f1f5f3; margin: 0 0 22px; max-width: 620px; }
+.hero-text p { font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.5; color: #fbf6f0; margin: 0 0 22px; max-width: 620px; }
 .hero-link { display: inline-flex; gap: 8px; align-items: center; color: var(--gold) !important; font-weight: 700; font-size: 1.12rem; text-decoration: underline; text-underline-offset: 5px; }
 .hero-link:hover { text-decoration-thickness: 3px; }
 .gov-hero .carousel-controls { display: flex; align-items: center; gap: 10px; margin-left: clamp(0px, 6vw, 100px); }
@@ -256,7 +260,7 @@ main:focus { outline: none; }
 .is-paused .carousel-pause .icon-play { display: block; }
 .is-paused .carousel-pause .icon-pause { display: none; }
 @media (max-width: 700px) {
-  .gov-hero::after { background: rgba(14, 44, 33, .86); }
+  .gov-hero::after { background: linear-gradient(180deg, rgba(30, 18, 9, .55) 0%, rgba(30, 18, 9, .78) 55%, rgba(30, 18, 9, .9) 100%); }
   .gov-hero-copy, .gov-hero .carousel-controls { margin-left: 0; }
   .breadcrumbs-light { font-size: .9rem; }
 }
@@ -269,8 +273,8 @@ main:focus { outline: none; }
 .link-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 1150px; margin: 0 auto; }
 @media (max-width: 980px) { .link-cards { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
 @media (max-width: 620px) { .link-cards { grid-template-columns: 1fr; } }
-.link-card { position: relative; display: block; background: var(--surface); border: 1px solid #c9cfcc; padding: 26px 26px 54px; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
-.link-card:hover { border-color: var(--green); box-shadow: inset 0 5px 0 var(--gold), 0 8px 26px rgba(16, 40, 30, .12); }
+.link-card { position: relative; display: block; background: var(--surface); border: 1px solid #e0d3c3; padding: 26px 26px 54px; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+.link-card:hover { border-color: var(--green); box-shadow: inset 0 5px 0 var(--gold), 0 8px 26px rgba(60, 34, 14, .14); }
 .link-card h2 { font-size: clamp(1.35rem, 2vw, 1.65rem); font-weight: 500; color: var(--link); margin: 0 0 12px; line-height: 1.25; }
 .link-card:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
 .link-card p { margin: 0; color: var(--muted); font-size: 1.02rem; }
@@ -308,14 +312,14 @@ main:focus { outline: none; }
 
 .band { background: var(--gov); color: #fff; padding: 60px 0; }
 .band .serif-heading { color: #fff; }
-.band-lead { color: #d8e4de; margin: -8px 0 28px; font-size: 1.08rem; }
-.band .muted { color: #b9cbc2; margin-top: 24px; }
+.band-lead { color: #eedfcf; margin: -8px 0 28px; font-size: 1.08rem; }
+.band .muted { color: #d6c0a9; margin-top: 24px; }
 .band a { color: var(--gold); }
 .fee-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.25); }
 .fee-col { padding: 26px 24px 4px 0; }
 .fee-col + .fee-col { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.25); }
 .fee-col h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 0; }
-.fee-col p { margin: 0; color: #d8e4de; }
+.fee-col p { margin: 0; color: #eedfcf; }
 .band .fee-price { color: var(--gold); font-size: 2.6rem; font-weight: 700; margin: 4px 0; font-family: var(--serif); }
 @media (max-width: 700px) { .fee-row { grid-template-columns: 1fr; } .fee-col + .fee-col { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.25); } }
 .fee-price { font-size: 2.1rem; font-weight: 800; margin: 6px 0; color: var(--link); }
@@ -424,12 +428,12 @@ main:focus { outline: none; }
 @media (max-width: 900px) { .form-steps { display: none; } }
 
 .auth-shell { display: grid; grid-template-columns: 1fr 1fr; min-height: 70vh; border-radius: calc(var(--radius) + 4px); overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); max-width: 1040px; margin: 0 auto; }
-.auth-art { background: linear-gradient(160deg, var(--green-dark), var(--green) 60%, #0b8a55); color: #fff; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.auth-art { background: linear-gradient(160deg, var(--green-dark), var(--green) 60%, #c9733a); color: #fff; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
 .auth-art img.auth-flag { width: 120px; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
 .auth-art h2 { color: #fff; font-size: 1.8rem; margin-top: 24px; }
-.auth-art p, .auth-art li { color: #d7e9df; }
+.auth-art p, .auth-art li { color: #f2e3d3; }
 .auth-art ul { padding-left: 18px; }
-.auth-art::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; border: 30px solid rgba(255,210,0,.15); }
+.auth-art::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; border: 30px solid rgba(244,169,64,.15); }
 .auth-form { padding: clamp(24px, 4vw, 44px); }
 .auth-form h1 { font-size: 1.8rem; }
 @media (max-width: 820px) { .auth-shell { grid-template-columns: 1fr; } .auth-art { display: none; } }
@@ -486,7 +490,7 @@ main:focus { outline: none; }
 .prose h2 { margin-top: 32px; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--gov-dark); color: #c9d8d0; border-top: 8px solid var(--gold); }
+.site-footer { background: var(--gov-dark); color: #dfcdb9; border-top: 8px solid var(--gold); }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; color: var(--gold); }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; padding-top: 52px; padding-bottom: 36px; }
@@ -494,8 +498,8 @@ main:focus { outline: none; }
 .footer-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: #fff; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.2); }
 .footer-brand p { max-width: 380px; }
 .footer-brand .gov-brand { margin-bottom: 12px; }
-.footer-pay { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: #a9bfb4; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: #a9bfb4; }
+.footer-pay { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: #cbb59e; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; padding-bottom: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: #cbb59e; }
 .footer-made { display: inline-flex; gap: 8px; align-items: center; }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
@@ -588,3 +592,7 @@ body.has-install-banner .chatbot { bottom: calc(110px + env(safe-area-inset-bott
   body { padding-top: env(safe-area-inset-top); }
   .site-footer, footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
+
+/* Great Zimbabwe photo behind the home-page hero */
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.gov-hero .slide-img { z-index: 0; }
